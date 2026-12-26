@@ -1,0 +1,3019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b5d57">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Sawt Voice Studio — Arabic, English &amp; Malayalam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f6efe2,#10201f);
+  --card:light-dark(#fffaf1,#172c2a);
+  --card2:light-dark(#f0e7d6,#1e3734);
+  --ink:light-dark(#1b2422,#eef3ef);
+  --mute:light-dark(#5d6966,#9fb3ae);
+  --line:light-dark(#e2d6c0,#2b4441);
+  --ac:#0b5d57;
+  --ac2:light-dark(#0b5d57,#3fb8a9);
+  --acSoft:light-dark(#cdeee9,#0f4a44);
+  --acOnSoft:light-dark(#042926,#d8f5f0);
+  --gold:#c9892b;
+  --goldSoft:light-dark(#faebcd,#3a2a10);
+  --err:light-dark(#c23b2a,#ff897d);
+  --errBg:light-dark(#fadad6,#3d1714);
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"IBM Plex Sans Arabic","Noto Sans Malayalam",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:linear-gradient(135deg,#0b5d57,#07423e);color:#fff;padding:20px max(4vw,16px) 22px;position:relative;overflow:hidden}
+header .wrap{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+header h1{margin:0;font-size:26px;line-height:1.15;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header .badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(201,137,43,.25);border:1px solid rgba(201,137,43,.55);color:#ffe5b4}
+header p{margin:4px 0 0;opacity:.86;font-size:14px}
+header .ar{position:absolute;right:max(4vw,16px);top:4px;font:700 58px/1 Amiri,serif;color:rgba(255,255,255,.16);pointer-events:none}
+main{max-width:1120px;margin:0 auto;padding:16px max(3vw,12px) 80px;display:grid;gap:14px}
+@media (min-width:880px){
+  main.studio-grid{grid-template-columns:1.05fr .95fr;align-items:start}
+  .col{display:grid;gap:14px}
+}
+@media (max-width:879px){
+  .col{display:grid;gap:14px}
+}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.card h2{margin:0 0 10px;font-size:18px}
+label{font-size:13px;font-weight:500;color:var(--mute);display:block;margin:10px 0 4px}
+textarea,input,select{width:100%;font:16px/1.5 inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px}
+textarea{min-height:170px;font:22px/1.85 Amiri,"IBM Plex Sans Arabic","Noto Sans Malayalam",serif;resize:vertical}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 12px}
+button{font:600 14px/1 inherit;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover:not(:disabled){background:var(--card2)}
+button.pri{background:var(--ac2);border-color:var(--ac2);color:#fff}
+button.pri:hover:not(:disabled){filter:brightness(1.06)}
+button.tonal{background:var(--acSoft);border-color:transparent;color:var(--acOnSoft)}
+button.big{width:100%;min-height:54px;font-size:16px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
+.seg button{border:0;border-radius:0;flex:1;background:transparent;min-height:48px}
+.seg button[aria-pressed=true]{background:var(--ac2);color:#fff}
+.chip{font-size:13px;min-height:40px;padding:0 13px}
+.chip[aria-pressed=true]{background:var(--acSoft);border-color:var(--ac2);color:var(--acOnSoft)}
+.toolbar{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;margin:10px 0 8px}
+.toolbar button{min-height:40px;padding:0 11px;border-radius:9px;font-size:13px;white-space:nowrap;border-color:transparent;background:var(--card2)}
+.toolbar button.hi{background:var(--acSoft);color:var(--acOnSoft)}
+.divider{height:1px;background:var(--line);margin:14px 0}
+.banner{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:14px;display:none}
+.banner.show{display:block}
+.banner.ok{background:var(--acSoft);color:var(--acOnSoft);border:1px solid var(--ac2)}
+.banner.err{background:var(--errBg);color:var(--err);border:1px solid var(--err)}
+.banner.work{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.hint{font-size:13px;color:var(--mute)}
+.clips{display:grid;gap:10px;margin-top:12px}
+.clip{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
+.clip-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.clip-title{font-weight:700;font-size:15px}
+.clip-sub{font-size:12px;color:var(--mute);margin-top:2px;word-break:break-all}
+audio{width:100%;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+td.a{font:22px/1.6 Amiri,serif;direction:rtl;white-space:nowrap}
+details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
+ol{padding-inline-start:20px;margin:6px 0}
+a{color:var(--ac2)}
+.range-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+input[type=range]{min-height:28px;padding:0;accent-color:var(--ac2);background:transparent;border:0}
+.icon-btn{width:48px;height:48px;min-height:48px;padding:0;flex-shrink:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="ar" aria-hidden="true">صوت</div>
+  <div class="wrap">
+    <div>
+      <h1>Sawt voice studio <span class="badge">Web Edition</span></h1>
+      <p id="hdrStatus">Arabic, English &amp; Malayalam voice studio · Emotions, Narrative music &amp; MP3 download</p>
+    </div>
+  </div>
+</header>
+
+<main class="studio-grid">
+  <div class="col">
+    <section class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <h2 style="margin:0">1. Your text</h2>
+        <div class="row" style="gap:6px">
+          <input id="scriptFileInput" type="file" accept=".pdf,.docx,.png,.jpg,.jpeg,.webp,.txt,.md,.srt,.vtt,.csv,.json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*,text/plain,text/vtt,text/csv,application/json" style="display:none">
+          <button class="tonal" id="uploadScriptBtn" type="button">Upload doc</button>
+        </div>
+      </div>
+      <div class="hint" style="margin:4px 0 10px">PDF, DOCX, images, TXT, SRT, VTT, MD, CSV, JSON</div>
+
+      <div id="uploadedFileCard" class="banner ok" style="margin:0 0 10px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="min-width:0">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <strong id="uploadedFileName" style="word-break:break-all"></strong>
+              <span id="uploadedFileFmt" style="font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(11,93,87,.16);color:var(--ac2)"></span>
+            </div>
+            <div id="uploadedFileMeta" class="hint" style="margin-top:2px"></div>
+          </div>
+          <button class="chip" id="dismissFileBtn" type="button">Remove</button>
+        </div>
+        <div id="uploadedDocSummary" style="margin-top:6px;font-size:13px;display:none"></div>
+        <div id="uploadedDocPoints" class="hint" style="margin-top:4px;font-size:12px;display:none"></div>
+        <div class="row" id="docModeBar" style="margin-top:8px;gap:6px">
+          <button class="chip" type="button" data-docmode="narration" aria-pressed="true">Full narration</button>
+          <button class="chip" type="button" data-docmode="summary" aria-pressed="false">Summary</button>
+          <button class="chip" type="button" data-docmode="key_points" aria-pressed="false">Key points</button>
+          <button class="chip" type="button" id="docAutoAudioBtn" aria-pressed="true">Auto-create audio ✓</button>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button class="tonal" id="aiAnalyzeDocBtn" type="button">AI analyze &amp; audio</button>
+          <button id="genFromFileBtn" type="button">Generate with tones</button>
+          <button id="fileAiTonesBtn" type="button">AI adapt env</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="chip" data-s="dua">Sample dua</button>
+        <button class="chip" data-s="dhikr">Sample dhikr</button>
+        <button class="chip" data-s="en">Sample English</button>
+        <button class="chip" data-s="ml">Sample Malayalam</button>
+        <button class="chip" data-s="narration_cues">Sample emotions</button>
+        <button class="chip" id="clr">Clear</button>
+      </div>
+
+      <div class="toolbar" role="toolbar" aria-label="Clipboard tools">
+        <button id="cbPaste" type="button">Paste</button>
+        <button id="cbCopy" type="button">Copy</button>
+        <button id="cbCut" type="button">Cut</button>
+        <button id="cbSel" type="button">Select all</button>
+        <button id="cbUndo" type="button" disabled>Undo</button>
+      </div>
+      <div id="cbStatus" class="hint" style="min-height:18px;margin-bottom:4px;color:var(--ac2)"></div>
+
+      <textarea id="txt" dir="auto" placeholder="اكتب النص هنا… / Type or paste Arabic, English, or Malayalam text (supports [sad], [whisper], [cry], [shout], [slow], [fast], [pause 1.5s] cues)"></textarea>
+
+      <div class="toolbar" id="cueBar" role="toolbar" aria-label="Emotion and narration cues" style="margin-top:8px">
+        <button id="adaptCuesBtn" type="button" class="hi" aria-pressed="true">Auto-adapt text ✓</button>
+        <button type="button" data-cue="[sad]">[sad]</button>
+        <button type="button" data-cue="[whisper]">[whisper]</button>
+        <button type="button" data-cue="[cry]">[cry]</button>
+        <button type="button" data-cue="[shout]">[shout]</button>
+        <button type="button" data-cue="[happy]">[happy]</button>
+        <button type="button" data-cue="[angry]">[angry]</button>
+        <button type="button" data-cue="[fear]">[fear]</button>
+        <button type="button" data-cue="[calm]">[calm]</button>
+        <button type="button" data-cue="[dramatic]">[dramatic]</button>
+        <button type="button" data-cue="[warm]">[warm]</button>
+        <button type="button" data-cue="[narrator]">[narrator]</button>
+        <button type="button" data-cue="[kid]">[kid]</button>
+        <button type="button" data-cue="[young man]">[young man]</button>
+        <button type="button" data-cue="[young woman]">[young woman]</button>
+        <button type="button" data-cue="[man]">[man]</button>
+        <button type="button" data-cue="[woman]">[woman]</button>
+        <button type="button" data-cue="[old man]">[old man]</button>
+        <button type="button" data-cue="[old woman]">[old woman]</button>
+        <button type="button" data-cue="[slow]">[slow]</button>
+        <button type="button" data-cue="[fast]">[fast]</button>
+        <button type="button" data-cue="[pause 1.5s]">[pause 1.5s]</button>
+        <button type="button" data-cue="[night]">[night]</button>
+        <button type="button" data-cue="[dawn]">[dawn]</button>
+        <button type="button" data-cue="[oud]">[oud]</button>
+        <button type="button" data-cue="[piano]">[piano]</button>
+        <button type="button" data-cue="[hall]">[hall]</button>
+      </div>
+      <div class="banner ok" id="cueBanner" style="margin-top:6px;font-size:13px"></div>
+      <div class="hint" id="cueHint" style="margin-top:4px">Automatically adapts language, character tones (kid, young man/woman, man/woman, old man/woman), emotions (sad, whisper, cry, shout), pace &amp; atmosphere from your text or quick tags.</div>
+
+      <div class="row" style="margin-top:10px">
+        <button class="tonal" id="tash">Add tashkeel</button>
+        <button class="tonal" id="adaptTonesAiBtn" type="button">AI adapt env</button>
+        <button id="vocab">Word helper</button>
+        <span class="hint" id="cnt">0 characters</span>
+      </div>
+      <div id="envSummaryCard" style="display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb, var(--ac) 11%, var(--card));border:1px solid color-mix(in srgb, var(--ac) 30%, transparent)">
+        <div class="row" style="justify-content:space-between;align-items:center;gap:6px">
+          <strong style="font-size:13px">AI Studio Upgraded</strong>
+          <div class="row" style="gap:6px">
+            <button type="button" class="chip" id="envSummaryUndoBtn">Undo</button>
+            <button type="button" class="chip" id="envSummaryHideBtn">Hide</button>
+          </div>
+        </div>
+        <div id="envSummaryText" class="hint" style="margin:6px 0 8px 0"></div>
+        <div id="envSummaryBadges" class="row" style="gap:6px;flex-wrap:wrap"></div>
+      </div>
+      <div id="vocabOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. Gemini settings (free API key)</h2>
+      <label for="key">Gemini API key</label>
+      <input id="key" type="password" autocomplete="off" placeholder="Paste your free key from Google AI Studio">
+      <div class="row" style="margin-top:8px">
+        <button class="tonal" id="chk">Check key &amp; load models</button>
+        <button id="show">Show</button>
+      </div>
+      <div class="grid2">
+        <div><label for="ttsm">Voice model</label><select id="ttsm"></select></div>
+        <div><label for="txtm">Text model (tashkeel &amp; word helper)</label><select id="txtm"></select></div>
+      </div>
+      <div class="banner" id="kst"></div>
+      <details style="margin-top:10px">
+        <summary>How to get a free Gemini API key (stored locally in your browser)</summary>
+        <ol>
+          <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with Google.</li>
+          <li>Click <b>Create API key</b> (Free Tier requires no card).</li>
+          <li>Paste it above and click <b>Check key &amp; load models</b>.</li>
+        </ol>
+      </details>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card">
+      <h2>2. Voice &amp; delivery</h2>
+      <label>Language</label>
+      <div class="seg" id="langBar" role="group" aria-label="Language">
+        <button type="button" data-lang="ar" aria-pressed="true">Arabic</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" data-lang="ml" aria-pressed="false">Malayalam</button>
+      </div>
+
+      <label>Voice gender</label>
+      <div class="seg" id="genderBar" role="group" aria-label="Voice gender" style="margin-bottom:6px">
+        <button type="button" data-gender="M" aria-pressed="true">Male</button>
+        <button type="button" data-gender="F" aria-pressed="false">Female</button>
+      </div>
+
+      <label>Voice language</label>
+      <div class="toolbar" id="voiceCats" role="toolbar" aria-label="Voice category" style="margin-top:4px">
+        <button type="button" data-cat="ALL" aria-pressed="true">All</button>
+        <button type="button" data-cat="ARABIC" aria-pressed="false">Arabic</button>
+        <button type="button" data-cat="ENGLISH" aria-pressed="false">English</button>
+        <button type="button" data-cat="MALAYALAM" aria-pressed="false">Malayalam</button>
+        <button type="button" id="calmFilterBtn" aria-pressed="false">Calm only</button>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label for="voice">Voice</label>
+          <select id="voice"></select>
+          <div class="hint" style="margin-top:4px">Locked profile &amp; deterministic sampling for consistent repeats.</div>
+        </div>
+        <div>
+          <label for="style">Reading style</label>
+          <select id="style">
+            <option value="dua">Dua: humble, heartfelt, slow</option>
+            <option value="dhikr">Dhikr: calm, steady, peaceful</option>
+            <option value="story">Islamic story: warm storyteller</option>
+            <option value="msa">Arabic news/formal (fusha)</option>
+            <option value="en">English narration</option>
+            <option value="ml">Malayalam: calm narration</option>
+            <option value="plain">Text only, no style direction</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:10px">
+        <label for="charTone">Voice tone / character</label>
+        <select id="charTone">
+          <option value="default">Default (selected voice)</option>
+          <option value="kid">Kid (bright child voice)</option>
+          <option value="young_man">Young Man (fresh &amp; clear)</option>
+          <option value="young_woman">Young Woman (bright &amp; lively)</option>
+          <option value="man">Man (grounded adult male)</option>
+          <option value="woman">Woman (warm adult female)</option>
+          <option value="old_man">Old Man (wise elder male)</option>
+          <option value="old_woman">Old Woman (warm elder female)</option>
+        </select>
+        <div class="row" style="margin-top:6px;align-items:center;gap:8px">
+          <button type="button" id="keepNarratorBtn" aria-pressed="false" style="min-height:40px">Continue narrator voice</button>
+          <span class="hint" style="margin:0;flex:1">Keep one narrator voice while bracket cues shift acting &amp; style (or use [narrator] to switch back).</span>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label for="emotion">Emotion / feeling</label>
+          <select id="emotion">
+            <option value="natural">Natural (from text)</option>
+            <option value="sad">Sad (sorrowful &amp; tender)</option>
+            <option value="whisper">Whisper (soft &amp; hushed)</option>
+            <option value="cry">Cry (weeping &amp; choked up)</option>
+            <option value="shout">Shout (loud &amp; projecting)</option>
+            <option value="angry">Angry (fierce &amp; forceful)</option>
+            <option value="fear">Fear (trembling &amp; anxious)</option>
+            <option value="happy">Happy (joyful &amp; bright)</option>
+            <option value="calm">Calm (serene &amp; peaceful)</option>
+            <option value="dramatic">Dramatic (intense &amp; gripping)</option>
+            <option value="warm">Warm (heartfelt &amp; sincere)</option>
+          </select>
+        </div>
+        <div>
+          <label for="pace">Pace</label>
+          <select id="pace">
+            <option value="very slowly">Very slow</option>
+            <option value="slowly" selected>Slow</option>
+            <option value="at a natural pace">Normal</option>
+            <option value="a little faster">Fast</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <label for="music">Narrative background music</label>
+      <div class="row" style="flex-wrap:nowrap">
+        <select id="music" style="flex:1">
+          <option value="none">None (voice only)</option>
+          <option value="calm_oud">Calm Oud &amp; Pad — meditative drone &amp; plucked harmonics</option>
+          <option value="soft_piano">Soft Piano &amp; Breeze — soothing felt-piano arpeggios</option>
+          <option value="nature_dawn">Peaceful Dawn Breeze — morning wind &amp; gentle chimes</option>
+          <option value="night_ambient">Deep Night Ambient — velvety warm pad &amp; distant bells</option>
+        </select>
+        <button type="button" class="tonal icon-btn" id="previewMusicBtn" title="Preview background music" style="display:none">▶</button>
+      </div>
+
+      <div id="musicVolBox" style="display:none">
+        <div class="range-row">
+          <span class="hint">Music level (auto-ducks on voice)</span>
+          <span class="hint" id="musicVolPct" style="color:var(--ac2);font-weight:600">57%</span>
+        </div>
+        <input id="musicVol" type="range" min="0.05" max="0.35" step="0.01" value="0.20">
+      </div>
+
+      <label for="effect">Voice acoustic effect</label>
+      <select id="effect">
+        <option value="dry">Studio Dry — clean microphone voice</option>
+        <option value="warm">Warm Narrative — rich low-warmth podcast EQ</option>
+        <option value="soft_room">Soft Room Reverb — intimate warm wooden-room acoustics</option>
+        <option value="masjid_hall">Grand Hall Reverb — spacious warm acoustic hall</option>
+        <option value="radio">Vintage Storyteller — warm mid-focused broadcast tone</option>
+      </select>
+    </section>
+
+    <section class="card">
+      <h2>3. Studio audio</h2>
+      <div class="row" style="flex-wrap:nowrap">
+        <button class="pri big" id="gen" style="flex:1">Generate voice with Gemini</button>
+        <button type="button" id="cancelGen" class="tonal" style="display:none;min-height:54px">Cancel</button>
+      </div>
+      <div class="bar"><i id="prog"></i></div>
+      <div class="banner" id="st"></div>
+      <div class="clips" id="clips"></div>
+
+      <div class="divider"></div>
+      <details>
+        <summary>Offline device voice (no internet, play only)</summary>
+        <p class="hint">Uses your browser/OS built-in speech voices (supports Arabic, English &amp; Malayalam where installed). Use Gemini above to save MP3 or WAV files.</p>
+        <div class="row" style="margin-top:8px">
+          <select id="dvoice" style="flex:1"></select>
+          <button type="button" class="tonal" id="dplay">Play</button>
+          <button type="button" id="dstop">Stop</button>
+        </div>
+      </details>
+    </section>
+
+    <p class="hint" style="text-align:center;margin:0">For Quran recitation, AI voices do not follow full tajweed rules; listen to a qualified reciter to check.</p>
+  </div>
+</main>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const API = "https://generativelanguage.googleapis.com/v1beta/";
+
+function voiceSeed(id){
+  let h = 0x13579BDF;
+  for(let i=0;i<id.length;i++) h = ((h * 31) + id.charCodeAt(i)) & 0x7FFFFFFF;
+  return (h % 899999999) + 100000000;
+}
+function mkV(id, gender, role, desc, calm, ml=false, display=id, prebuilt=id, persona=""){
+  const ar = !id.startsWith("ml_"), en = !id.startsWith("ml_");
+  return {id, display, prebuilt, gender, role, desc, calm, ar, en, ml, persona, seed:voiceSeed(id)};
+}
+
+const VOICES = [
+  // Narration voices (original official voices remain untouched for repeat consistency)
+  mkV("Charon","M","NARRATION","Informative",false,false),
+  mkV("Algieba","M","NARRATION","Smooth",true,true),
+  mkV("Schedar","M","NARRATION","Even",true,true),
+  mkV("Rasalgethi","M","NARRATION","Informative",false,false),
+  mkV("Sulafat","F","NARRATION","Warm",true,true),
+  mkV("Vindemiatrix","F","NARRATION","Gentle",true,true),
+  mkV("Despina","F","NARRATION","Smooth",true,true),
+  mkV("ml_narrator_m","M","NARRATION","Malayalam calm narrator",true,true,"Madhav · Malayalam Calm","Algieba","Consistent calm, velvety Malayalam male narrator cadence with gentle breath control, unhurried rhythm, and crystal-clear Malayalam enunciation"),
+  mkV("ml_narrator_f","F","NARRATION","Malayalam gentle narrator",true,true,"Meera · Malayalam Calm","Vindemiatrix","Consistent calm, soothing Malayalam female narrator voice with soft lyrical warmth and clear natural Malayalam phrasing"),
+
+  // Remaining official voices
+  mkV("Sadaltager","M","ELDER","Knowledgeable",false,false),
+  mkV("Algenib","M","ELDER","Gravelly",false,false),
+  mkV("Gacrux","F","ELDER","Mature",false,true),
+  mkV("Puck","M","KID","Upbeat",false,false),
+  mkV("Leda","F","KID","Youthful",false,false),
+
+  // Men voices
+  mkV("Orus","M","MEN","Firm",false,false),
+  mkV("Iapetus","M","MEN","Clear",false,false),
+  mkV("Alnilam","M","MEN","Firm",false,false),
+  mkV("Umbriel","M","MEN","Easy-going",true,false),
+  mkV("Achird","M","MEN","Friendly",true,true),
+  mkV("Enceladus","M","MEN","Breathy",true,false),
+  mkV("Fenrir","M","MEN","Excitable",false,false),
+  mkV("Sadachbia","M","MEN","Lively",false,false),
+  mkV("Zubenelgenubi","M","MEN","Casual",false,false),
+  mkV("ml_deep_m","M","MEN","Malayalam resonant calm",true,true,"Nabil · Malayalam Deep","Schedar","Consistent deep, grounded Malayalam male voice with calm, balanced studio delivery and crisp pronunciation"),
+
+  // Women voices
+  mkV("Achernar","F","WOMEN","Soft",true,true),
+  mkV("Kore","F","WOMEN","Firm",false,false),
+  mkV("Erinome","F","WOMEN","Clear",false,false),
+  mkV("Aoede","F","WOMEN","Breezy",false,true),
+  mkV("Callirrhoe","F","WOMEN","Easy-going",true,false),
+  mkV("Autonoe","F","WOMEN","Bright",false,false),
+  mkV("Zephyr","F","WOMEN","Bright",false,false),
+  mkV("Laomedeia","F","WOMEN","Upbeat",false,false),
+  mkV("Pulcherrima","F","WOMEN","Forward",false,false),
+  mkV("ml_story_f","F","WOMEN","Malayalam warm storyteller",true,true,"Lakshmi · Malayalam Story","Sulafat","Consistent warm, motherly Malayalam storytelling voice with steady comforting tone and clear Malayalam articulation"),
+  mkV("ml_soft_f","F","WOMEN","Malayalam soft reflective",true,true,"Ananya · Malayalam Soft","Achernar","Consistent soft, intimate, reflective Malayalam female voice with peaceful gentle pacing")
+];
+
+const LANG_LABELS = {ar:"Arabic",en:"English",ml:"Malayalam"};
+const CHARACTER_TONES = {
+  default:     {short:"Default",     prompt:"", voice:null, pitch:1.00, rateMult:1.00},
+  kid:         {short:"Kid",         prompt:"CHARACTER VOICE — KID: Speak in a bright, youthful, light, innocent child voice with a higher playful pitch and crisp childlike energy", voice:"Leda", pitch:1.42, rateMult:1.05},
+  young_man:   {short:"Young Man",   prompt:"CHARACTER VOICE — YOUNG MAN: Speak in a fresh, clear, energetic young adult male voice in his early twenties with natural youthful warmth", voice:"Puck", pitch:1.06, rateMult:1.04},
+  young_woman: {short:"Young Woman", prompt:"CHARACTER VOICE — YOUNG WOMAN: Speak in a bright, fresh, lively young adult female voice in her early twenties with clear expressive clarity", voice:"Zephyr", pitch:1.20, rateMult:1.03},
+  man:         {short:"Man",         prompt:"CHARACTER VOICE — ADULT MAN: Speak in a mature, grounded, confident adult male voice with steady chest resonance and clear authority", voice:"Orus", pitch:0.88, rateMult:0.98},
+  woman:       {short:"Woman",       prompt:"CHARACTER VOICE — ADULT WOMAN: Speak in a poised, warm, expressive adult female voice with graceful natural richness", voice:"Sulafat", pitch:1.10, rateMult:1.00},
+  old_man:     {short:"Old Man",     prompt:"CHARACTER VOICE — OLD MAN: Speak in an elderly, deep, weathered, slightly raspy grandfatherly old man voice with unhurried reflective wisdom", voice:"Algenib", pitch:0.72, rateMult:0.85},
+  old_woman:   {short:"Old Woman",   prompt:"CHARACTER VOICE — OLD WOMAN: Speak in an elderly, gentle, slightly trembling, warm grandmotherly old woman voice with tender unhurried wisdom", voice:"Gacrux", pitch:0.94, rateMult:0.86}
+};
+const EMOTIONS = {
+  natural:  {short:"Natural",  prompt:"", rms:0.16,  rateMult:1.00, pitch:1.00, vol:1.00},
+  sad:      {short:"Sad",      prompt:"VOCAL EMOTION — DEEPLY SAD: Speak in a heavy, downcast, sorrowful, heartbroken voice with slow tender melancholy and quiet grief", rms:0.125, rateMult:0.85, pitch:0.90, vol:0.84},
+  whisper:  {short:"Whisper",  prompt:"VOCAL EMOTION — CLOSE-MIC WHISPER: Speak in a genuinely quiet, hushed, breathy, airy whisper as if whispering softly right next to the listener's ear without raising your voice", rms:0.072, rateMult:0.88, pitch:0.95, vol:0.45},
+  cry:      {short:"Cry",      prompt:"VOCAL EMOTION — CRYING & SOBBING: Speak through tears in an emotionally broken, trembling, choked-up weeping voice with quivering pauses and audible sobbing emotion", rms:0.125, rateMult:0.80, pitch:1.07, vol:0.84},
+  shout:    {short:"Shout",    prompt:"VOCAL EMOTION — LOUD SHOUTING: Shout loudly, urgently, and forcefully at full projecting volume with intense high energy as if calling out across a distance", rms:0.27,  rateMult:1.12, pitch:1.15, vol:1.00},
+  angry:    {short:"Angry",    prompt:"VOCAL EMOTION — ANGRY & FIERCE: Speak in a sharp, tense, furious, commanding angry voice with strong forceful emphasis", rms:0.22,  rateMult:1.08, pitch:0.94, vol:1.00},
+  fear:     {short:"Fear",     prompt:"VOCAL EMOTION — FEARFUL & TREMBLING: Speak with a shaky, breathless, frightened, anxious voice trembling with nervous urgency", rms:0.145, rateMult:1.12, pitch:1.16, vol:0.90},
+  happy:    {short:"Happy",    prompt:"VOCAL EMOTION — HAPPY & JOYFUL: Speak with bright, smiling warmth, cheerful upbeat delight, and joyful enthusiasm", rms:0.175, rateMult:1.08, pitch:1.10, vol:1.00},
+  calm:     {short:"Calm",     prompt:"VOCAL EMOTION — CALM & SERENE: Speak in a deeply peaceful, soothing, tranquil, relaxed voice with gentle comfort", rms:0.14,  rateMult:0.92, pitch:0.97, vol:0.92},
+  dramatic: {short:"Dramatic", prompt:"VOCAL EMOTION — DRAMATIC SUSPENSE: Deliver with gripping theatrical tension, weighty pauses, and intense cinematic contrast", rms:0.19,  rateMult:0.94, pitch:0.96, vol:1.00},
+  warm:     {short:"Warm",     prompt:"VOCAL EMOTION — WARM & HEARTFELT: Speak with deep loving sincerity, affectionate tenderness, and humble warmth", rms:0.16,  rateMult:0.96, pitch:1.00, vol:0.95}
+};
+const INTENSE_EMOTIONS = new Set(["whisper","cry","sad","shout","angry","fear","dramatic","happy"]);
+
+const TTS_LABELS = { auto: "Auto (Best Free Engine — 3.8 Studio first)" };
+const TTS_DEFAULT = [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts",
+  "gemini-2.5-flash-preview-tts",
+  "gemini-2.5-pro-preview-tts",
+  "gemini-3.1-flash-live-preview",
+  "gemini-2.5-flash-native-audio-preview-12-2025",
+  "gemini-2.5-flash-native-audio-preview-09-2025"
+];
+const TXT_DEFAULT = ["gemini-2.5-flash","gemini-2.5-flash-lite","gemini-3-flash-preview"];
+
+const STYLES = {
+  dua:"Sincere supplication (dua) in classical Arabic, humble, heartfelt, reverent tone, clear correct makharij and full harakat, pausing gently between phrases",
+  dhikr:"Words of remembrance (dhikr) with a calm, soft, peaceful and steady rhythm, and accurate classical Arabic pronunciation",
+  story:"Warm, respectful storyteller narrating an Islamic story with natural expression and accurate Arabic pronunciation",
+  msa:"Clear, formal Modern Standard Arabic (fusha) like a professional native Arab narrator, observing all harakat",
+  en:"Clear, natural English narration; pronounce any Arabic words and names as a native Arabic speaker would",
+  ml:"Calm, warm, soothing, unhurried Malayalam narrative storytelling voice with clear natural Malayalam pronunciation, gentle pauses between sentences, and natural Arabic pronunciation for any Arabic words",
+  plain:""
+};
+const STYLE_SHORT = {dua:"Dua",dhikr:"Dhikr",story:"Islamic story",msa:"Formal fusha",en:"English",ml:"Malayalam",plain:"Plain text"};
+const MUSIC_SHORT = {none:"No music",calm_oud:"Calm Oud",soft_piano:"Soft Piano",nature_dawn:"Dawn Breeze",night_ambient:"Night Ambient"};
+const EFFECT_SHORT = {dry:"Dry",warm:"Warm",soft_room:"Soft Room",masjid_hall:"Grand Hall",radio:"Vintage"};
+
+const SAMPLES = {
+  dua:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+  dhikr:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ.\nلَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ.",
+  en:"Every morning, the Prophet, peace be upon him, would say: Asbahna wa asbahal mulku lillah. We have entered the morning, and all sovereignty belongs to Allah.",
+  ml:"പ്രഭാതത്തിന്റെ ശാന്തതയിൽ, മനസ്സ് നിറഞ്ഞ നന്ദിയോടെ നാം പുതിയൊരു ദിവസം ആരംഭിക്കുന്നു. ഓരോ നിമിഷവും സമാധാനവും കരുണയും നന്മയും നിറഞ്ഞതാകട്ടെ.",
+  narration_cues:"[whisper, night] Listen closely in the quiet darkness. [pause 1s] [cry, slow] Why did our hearts grow so heavy with sorrow? [sad] Tears fell gently beneath the stars. [pause 0.8s] [shout, fast] Look up now, the morning light is here!"
+};
+
+let S = {
+  key:"",ttsm:"auto",txtm:TXT_DEFAULT[0],
+  language:"ar",gender:"M",voiceCat:"ALL",voice:"Charon",calmOnly:false,style:"dua",charTone:"default",keepNarrator:false,emotion:"natural",pace:"slowly",
+  extraDir:"",music:"none",musicVol:0.20,effect:"dry",adaptCues:true,text:""
+};
+try{Object.assign(S, JSON.parse(localStorage.getItem("sawt_web_v2") || "{}"));}catch(_){}
+if(!LANG_LABELS[S.language]) S.language = S.style === "ml" ? "ml" : S.style === "en" ? "en" : "ar";
+if(!VOICES.some(v => v.id === S.voice)) S.voice = "Charon";
+if(!["ALL","ARABIC","ENGLISH","MALAYALAM"].includes(S.voiceCat)) S.voiceCat = "ALL";
+if(!CHARACTER_TONES[S.charTone]) S.charTone = "default";
+if(!EMOTIONS[S.emotion]) S.emotion = "natural";
+const save = () => {try{localStorage.setItem("sawt_web_v2", JSON.stringify(S));}catch(_){}};
+
+let userLockedLanguage = false;
+let userLockedPace = false;
+let lastEnvSnapshot = null;
+const undoStack = [];
+let lastTypingSnapshot = 0;
+let cbTimer = null;
+let previewAudio = null;
+let previewUrl = null;
+const clipRecords = [];
+
+let activeAbort = null;
+const engineCooldownUntil = {};
+
+/* ===== Bracketed Emotion & Narration Cue Parser ===== */
+const BRACKET_TAG_RE = /\[([^\[\]\r\n]+)\]|\{([^\{\}\r\n]+)\}|\(([^()\r\n]+)\)/g;
+const STRAY_EXPLICIT_BRACKET_RE = /\[[^\[\]\r\n]*\]|\{[^\{\}\r\n]*\}/g;
+const PURE_NUM_CITATION_RE = /^[\d\u0660-\u0669a-zA-Z]{1,3}$/;
+const SPOKEN_HONORIFICS = new Set([
+  "pbuh","saw","saas","as","ra","swt","rh","r.a","a.s","s.a.w","p.b.u.h",
+  "peace be upon him","peace and blessings be upon him",
+  "may allah be pleased with him","may allah be pleased with her",
+  "may allah be pleased with them","may allah have mercy on him",
+  "glory be to him","subhanahu wa ta'ala","sallallahu alayhi wa sallam",
+  "alayhis salam","radiyallahu anhu",
+  "ع","ص","رضي الله عنه","رضي الله عنها","رضي الله عنهم",
+  "صلى الله عليه وسلم","عليه السلام","عليها السلام","عليهم السلام",
+  "رحمه الله","سبحانه وتعالى"
+]);
+const KNOWN_MULTIWORD_CUES = new Set([
+  "no music","music off","mute music","voice only","no echo","no reverb",
+  "normal voice","normal pace","natural pace","steady pace","medium pace","relaxed pace",
+  "very slow","very slowly","extra slow","super slow","ultra slow",
+  "very fast","super fast","long pause","short pause","slight pause",
+  "deep breath","long break","soft room","studio warm","warm studio","clean mic",
+  "low voice","choked up","old tape","night ambient",
+  "young man","young male","teen boy","young woman","young lady","young female","teen girl",
+  "old man","elderly man","elder man","old male","old woman","elderly woman","elder woman","old lady",
+  "little boy","little girl","little kid",
+  "back to narrator","continue narrator","same voice","സാധാരണ മട്ടിൽ"
+]);
+function isSpokenCitationOrHonorificWeb(raw){
+  const c = String(raw || "").trim().replace(/\.+$/,"").replace(/\s+/g," ");
+  if(!c) return false;
+  if(SPOKEN_HONORIFICS.has(c.toLowerCase()) || SPOKEN_HONORIFICS.has(c)) return true;
+  if(PURE_NUM_CITATION_RE.test(c) && /[\d\u0660-\u0669]/.test(c)) return true;
+  return false;
+}
+const PAUSE_DUR_RE = /(?:pause|wait|silence|break|breath|وقفة|انتظار|ഇടവേള)?\s*(\d+(?:\.\d+)?)\s*(ms|msec|s|sec|secs|second|seconds|ثانية|ثوان|ث|സെക്കൻഡ്)?(?=$|[\s,;|/\]}])/i;
+
+function hasAnyWord(s, words){
+  return words.some(w => {
+    const isAscii = /^[\x00-\x7F]+$/.test(w);
+    return isAscii
+      ? new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + "\\b","i").test(s)
+      : s.includes(w);
+  });
+}
+function isPurePause(p){
+  const l = p.trim().toLowerCase();
+  return ["pause","break","beat","silence","breath","short pause","long pause","وقفة","سكون","ഇടവേള"].includes(l) || PAUSE_DUR_RE.test(l);
+}
+function evalCueTag(content, treatUnmatchedAsStyle, curEffect){
+  if(!content.trim()) return {isRec:false};
+  const parts = content.split(/[,;|/]/).map(x => x.trim()).filter(Boolean);
+  let pacePrompt=null, paceRate=null, emotionKey=null, emotions=[], targetRms=null, offlinePitch=null, offlineVol=null;
+  let charKey=null, charPrompt=null, charVoice=null, charPitch=null, charRateMult=null, returnToNarrator=false;
+  let pauseMs=0, musicId=null, musicMult=null, effectId=null, resetAll=false, isRec=false;
+  for(const part of parts){
+    const l = part.toLowerCase();
+    let matched = false;
+    if(["reset","normal voice","default","plain"].includes(l)){ resetAll=true; isRec=true; continue; }
+    const hasPK = hasAnyWord(l,["pause","wait","silence","break","breath","وقفة","انتظار","ഇടവേള"]) ||
+      /\d+(?:\.\d+)?\s*(ms|msec|s|sec|secs|second|seconds|ثانية|ثوان|ث|സെക്കൻഡ്)(?=$|[\s,;|/\]}])/i.test(l);
+    const pm = hasPK ? l.match(PAUSE_DUR_RE) : null;
+    if(pm && pm[1]){
+      const val = parseFloat(pm[1]) || 1;
+      const ms = (pm[2] || "s").toLowerCase().startsWith("ms") ? Math.round(val) : Math.round(val * 1000);
+      pauseMs += Math.max(150, Math.min(8000, ms));
+      isRec = true; continue;
+    }
+    if(["long pause","deep breath","long break","وقفة طويلة","നീണ്ട ഇടവേള"].includes(l)){ pauseMs+=1800; isRec=true; matched=true; }
+    else if(["short pause","slight pause","beat","breath","وقفة قصيرة","ചെറിയ ഇടവേള"].includes(l)){ pauseMs+=550; isRec=true; matched=true; }
+    else if(["pause","break","silence","وقفة","سكون","ഇടവേള"].includes(l)){ pauseMs+=1000; isRec=true; matched=true; }
+
+    if(hasAnyWord(l,["very slow","very slowly","extra slow","super slow","ultra slow","slowest","بطيء جدا","ببطء شديد","വളരെ പതുക്കെ"])){ pacePrompt="Speak very slowly and deliberately"; paceRate=0.68; isRec=true; matched=true; }
+    else if(hasAnyWord(l,["slow","slowly","unhurried","measured","relaxed pace","slower","بطيء","ببطء","പതുക്കെ","സാവധാനം"])){ pacePrompt="Speak slowly and unhurriedly"; paceRate=0.80; isRec=true; matched=true; }
+    else if(hasAnyWord(l,["very fast","super fast","urgent","urgently","rushed","breathless","سريع جدا","بسرعة فائقة","അതിവേഗം"])){ pacePrompt="Speak very fast with urgent energy"; paceRate=1.35; isRec=true; matched=true; }
+    else if(hasAnyWord(l,["fast","quick","quickly","brisk","briskly","rapid","rapidly","faster","hurried","سريع","بسرعة","വേഗം","വേഗത്തിൽ"])){ pacePrompt="Speak quickly with brisk, energetic pacing"; paceRate=1.22; isRec=true; matched=true; }
+    else if(hasAnyWord(l,["normal pace","natural pace","regular","steady pace","medium pace","سرعة عادية","طبيعي","സാധാരണ വേഗത"])){ pacePrompt="Speak at a natural pace"; paceRate=1.0; isRec=true; matched=true; }
+
+    if(hasAnyWord(l,["hall","masjid","mosque","cathedral","palace","echo","reverb","cavern","cave","grand","قاعة","مسجد","صدى","ഹോൾ","മസ്ജിദ്","പ്രതിധ്വനി"])){ effectId="masjid_hall"; isRec=true; matched=true; }
+    else if(hasAnyWord(l,["radio","vintage","broadcast","megaphone","telephone","old tape","راديو","إذاعة","റേഡിയോ"])){ effectId="radio"; isRec=true; matched=true; }
+    else if(hasAnyWord(l,["soft room","room","indoor","house","tent","close","intimate","غرفة","റൂം","മുറി"])){ effectId="soft_room"; isRec=true; matched=true; }
+    else if(hasAnyWord(l,["studio warm","podcast","cozy","warm studio","استوديو"])){ effectId="warm"; isRec=true; matched=true; }
+    else if(hasAnyWord(l,["dry","no echo","no reverb","clean mic","بدون صدى","صافي"])){ effectId="dry"; isRec=true; matched=true; }
+
+    if(hasAnyWord(l,["no music","music off","mute music","voice only","بدون موسيقى","സംഗീതം വേണ്ട"])){ musicId="none"; isRec=true; matched=true; }
+    else if(hasAnyWord(l,["night","midnight","dark","darkness","stars","moonlight","eerie","spooky","night ambient","ليل","ليلي","ظلام","രാത്രി","ഇരുട്ട്"])){ musicId="night_ambient"; isRec=true; matched=true; }
+    else if(hasAnyWord(l,["dawn","morning","nature","forest","wind","breeze","rain","birds","garden","river","sea","outdoor","فجر","صباح","طبيعة","പ്രഭാതം","കാറ്റ്","മഴ"])){ musicId="nature_dawn"; isRec=true; matched=true; }
+    else if(hasAnyWord(l,["piano","nostalgic","memories","melancholy","melancholic","بيانو","ذكريات","പിയാനോ"])){ musicId="soft_piano"; isRec=true; matched=true; }
+    else if(hasAnyWord(l,["oud","desert","spiritual","meditative","ancient","history","عود","صحراء","روحاني"])){ musicId="calm_oud"; isRec=true; matched=true; }
+
+    const applyChar = (key) => {
+      const c = CHARACTER_TONES[key];
+      charKey = key; charPrompt = c.prompt; charVoice = c.voice; charPitch = c.pitch; charRateMult = c.rateMult;
+      isRec = true; matched = true;
+    };
+    if(hasAnyWord(l,["narrator","back to narrator","continue narrator","same voice","storyteller","host","الراوي","സാധാരണ മട്ടിൽ","ആഖ്യാതാവ്","അവതാരകൻ","കഥാകാരൻ"])){ returnToNarrator = true; isRec = true; matched = true; }
+    else if(hasAnyWord(l,["young man","young male","teen boy","شاب","യുവാവ്","യുവാവിന്റെ","ചെറുപ്പക്കാര"])) applyChar("young_man");
+    else if(hasAnyWord(l,["young woman","young lady","young female","teen girl","شابة","യുവതി","യുവതിയുടെ"])) applyChar("young_woman");
+    else if(hasAnyWord(l,["old man","elderly man","elder man","old male","grandfather","grandpa","رجل عجوز","شيخ كبير","جد","വൃദ്ധൻ","വൃദ്ധന്റെ","മുത്തച്ഛൻ","മുത്തച്ഛന്റെ"])) applyChar("old_man");
+    else if(hasAnyWord(l,["old woman","elderly woman","elder woman","old lady","grandmother","grandma","امرأة عجوز","عجوزة","جدة","വൃദ്ധ","വൃദ്ധയുടെ","മുത്തശ്ശി","മുത്തശ്ശിയുടെ"])) applyChar("old_woman");
+    else if(hasAnyWord(l,["kid","child","little boy","little girl","little kid","طفل","طفلة","കുട്ടി","കുഞ്ഞുശബ്ദ","കുഞ്ഞ്","കുഞ്ഞ"])) applyChar("kid");
+    else if(hasAnyWord(l,["woman","women","female","lady","mother","mom","امرأة","نساء","സ്ത്രീ"])) applyChar("woman");
+    else if(hasAnyWord(l,["man","men","male","gentleman","father","dad","رجل","رجال","പുരുഷൻ","മുതിർന്നയാൾ","മുതിർന്നയാള","മുതിർന്ന"])) applyChar("man");
+
+    const applyEmo = (key) => {
+      const p = EMOTIONS[key];
+      emotionKey = key;
+      emotions.push(p.prompt);
+      targetRms = p.rms;
+      offlinePitch = p.pitch;
+      offlineVol = p.vol;
+      isRec = true;
+      matched = true;
+    };
+    if(hasAnyWord(l,["whisper","whispering","hushed","secretive","quietly","low voice","همس","بهمس","صوت خافت","മന്ത്രിക്കുക","പതിഞ്ഞ സ്വരം","രഹസ്യ"])){
+      applyEmo("whisper");
+      if(!effectId && curEffect === "dry") effectId = "soft_room";
+      musicMult = 0.65;
+    } else if(hasAnyWord(l,["cry","crying","sob","sobbing","weep","weeping","tearful","tears","choked up","بكاء","يبكي","دموع","കരച്ചിൽ","കരയുക"])){
+      applyEmo("cry");
+      if(!musicId) musicId = "soft_piano";
+      musicMult = 0.80;
+    } else if(hasAnyWord(l,["shout","shouting","yell","yelling","scream","screaming","loud","loudly","roar","صراخ","يصرخ","بصوت عال","അലറുക","ഉച്ചത്തിൽ"])){
+      applyEmo("shout");
+      musicMult = 1.15;
+    } else if(hasAnyWord(l,["sad","sadly","sorrow","sorrowful","grief","heartbroken","somber","emotional","حزين","بحزن","مؤثر","ദുഃഖ","സങ്കട","വിഷമ"])){
+      applyEmo("sad");
+      if(!musicId) musicId = "soft_piano";
+      musicMult = 0.85;
+    } else if(hasAnyWord(l,["angry","angrily","furious","rage","firm","stern","serious","commanding","bold","authoritative","حازم","جدي","غضب","ദേഷ്യ","ഗൗരവ"])){
+      applyEmo("angry");
+      musicMult = 1.12;
+    } else if(hasAnyWord(l,["fear","fearful","scared","afraid","nervous","trembling","anxious","terrified","خوف","قلق","ഭയ"])){
+      applyEmo("fear");
+      if(!musicId) musicId = "night_ambient";
+    } else if(hasAnyWord(l,["happy","happily","joy","joyful","cheerful","smiling","delighted","glad","bright","uplifting","excited","exciting","thrilled","enthusiastic","فرح","سعيد","بفرح","حماس","متحمس","സന്തോഷ","ആവേശ"])){
+      applyEmo("happy");
+      if(!musicId) musicId = "nature_dawn";
+    } else if(hasAnyWord(l,["dramatic","tension","tense","suspense","mysterious","mystery","درامي","غموض","توتر","നാടകീയം"])){
+      applyEmo("dramatic");
+      if(!musicId) musicId = "night_ambient";
+      musicMult = 1.15;
+    } else if(hasAnyWord(l,["calm","calmly","peaceful","serene","soothing","tranquil","soft","softly","gentle","gently","هادئ","بهدوء","سكينة","ലളിതം","ശാന്ത","സമാധാന"])){
+      applyEmo("calm");
+      musicMult = musicMult || 0.88;
+    } else if(hasAnyWord(l,["warm","warmly","loving","affectionate","kind","compassionate","reverent","humble","heartfelt","sincere","خاشع","متضرع","دافئ","വിനയം","സ്നേഹ"])){
+      applyEmo("warm");
+      if(!effectId && curEffect === "dry") effectId = "warm";
+    }
+    const wordCount = part.trim().split(/\s+/).filter(Boolean).length;
+    if(treatUnmatchedAsStyle && !pm && !isPurePause(part) && !KNOWN_MULTIWORD_CUES.has(l) && (!matched || wordCount >= 3)){
+      emotions.push("DELIVERY, PRONUNCIATION & FEELING STYLE — " + part + ": Speak the following words with this exact style, tone, feeling, and pronunciation (never say these bracketed words aloud)");
+      isRec = true;
+    }
+  }
+  const emotionPrompt = emotions.length ? [...new Set(emotions)].join(". ") : null;
+  return {pacePrompt, paceRate, emotionKey, emotionPrompt, targetRms, offlinePitch, offlineVol, charKey, charPrompt, charVoice, charPitch, charRateMult, returnToNarrator, pauseMs, musicId, musicMult, effectId, resetAll, isRec};
+}
+
+function activeVoiceObj(){
+  return VOICES.find(v => v.id === S.voice) || VOICES[0];
+}
+
+function sanitizeConflictingBase(text, emotionKey){
+  if(!text || !INTENSE_EMOTIONS.has(emotionKey)) return text || "";
+  return text.replace(/\b(calm|peaceful|steady|even|soothing|relaxed|unhurried|gentle|gently)\b,?\s*/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/, ,/g, ",")
+    .replace(/^[ ,.]+|[ ,.]+$/g, "");
+}
+
+function composeDir(baseStyle, pacePrompt, emotionKey, emotionPrompt, extra, charPrompt=""){
+  let emo = "";
+  if(emotionPrompt){
+    const tr = emotionPrompt.trim();
+    emo = /^(in|with)\s+/i.test(tr) ? "Speak " + tr : tr.charAt(0).toUpperCase() + tr.slice(1);
+  }
+  const cBase = sanitizeConflictingBase(baseStyle, emotionKey);
+  const cExtra = sanitizeConflictingBase((extra || "").trim(), emotionKey);
+  const isPriorityStyle = !!emo && (!!emotionKey || emo.includes("VOCAL EMOTION") || emo.includes("DELIVERY, PRONUNCIATION & FEELING STYLE"));
+  const out = [];
+  if(isPriorityStyle) out.push(emo);
+  if(charPrompt) out.push(charPrompt);
+  if(pacePrompt) out.push(pacePrompt);
+  if(cBase) out.push(cBase);
+  if(emo && !isPriorityStyle) out.push(emo);
+  if(cExtra) out.push(cExtra);
+  return out.filter(Boolean).join(". ");
+}
+
+function detectDominantLanguage(raw){
+  const cleaned = String(raw || "").replace(BRACKET_TAG_RE, " ").trim();
+  let ar=0, ml=0, en=0;
+  for(const ch of cleaned){
+    const c = ch.codePointAt(0);
+    if((c>=0x0600&&c<=0x06FF)||(c>=0x0750&&c<=0x077F)||(c>=0x08A0&&c<=0x08FF)) ar++;
+    else if(c>=0x0D00&&c<=0x0D7F) ml++;
+    else if((c>=65&&c<=90)||(c>=97&&c<=122)) en++;
+  }
+  if(ml>=3 && ml>=ar && ml*3>=en) return "ml";
+  if(ar>=3 && ar*3>=en) return "ar";
+  if(en>=6 && ar===0 && ml===0) return "en";
+  return null;
+}
+
+function inferNaturalTone(txt, baseStyle){
+  const hints = [];
+  let key = null;
+  const hasAr = /[\u0600-\u06FF]/.test(txt), hasMl = /[\u0D00-\u0D7F]/.test(txt);
+  const bLow = (baseStyle || "").toLowerCase();
+  if(hasMl && !bLow.includes("malayalam")) hints.push("in a calm, warm Malayalam storytelling voice with clear Malayalam pronunciation");
+  if(hasAr && !bLow.includes("arabic") && !bLow.includes("fusha")) hints.push("with clear classical Arabic pronunciation");
+  const exc = (txt.match(/[!！]/g) || []).length;
+  if(hasAnyWord(txt,["sobbed","weeping","crying"]) || /بكى|يبكي|കരയ/.test(txt)){
+    key = "cry"; hints.push("in an emotional, trembling, tearful voice");
+  } else if(hasAnyWord(txt,["tears","sorrow","cried","grief","heartbroken"]) || /കണ്ണീർ|ദുഃഖ|വേദന|حزن|دموع/.test(txt)){
+    key = "sad"; hints.push("with tender, heartfelt sorrowful emotion");
+  } else if(hasAnyWord(txt,["whisper","whispered","quiet","silent"]) || /همس|ശാന്ത|സമാധാന/.test(txt)){
+    key = "whisper"; hints.push("with a quiet, hushed, gentle tone");
+  } else if(txt.includes("...") || txt.includes("…")){
+    hints.push("with gentle reflective pauses");
+  } else if(exc >= 2 || hasAnyWord(txt,["suddenly","hurry","quickly"]) || /പെട്ടെന്ന്|വേഗം|فجأة/.test(txt)){
+    hints.push("with lively narrative emphasis");
+  } else if(txt.endsWith("?") || txt.endsWith("؟")){
+    hints.push("with natural questioning intonation");
+  }
+  return hints.length ? {key, prompt:[...new Set(hints)].join(", ")} : null;
+}
+
+function parseNarrationPlan(rawText){
+  const t = (rawText || "").trim();
+  const baseStyle = STYLES[S.style] || "";
+  const basePacePrompt = S.style !== "plain" ? "Speak " + S.pace : "";
+  const basePaceRate = {"very slowly":.7,"slowly":.85,"at a natural pace":1,"a little faster":1.15}[S.pace] || 1;
+  const baseEmo = EMOTIONS[S.emotion] || EMOTIONS.natural;
+  const initEmoKey = S.emotion !== "natural" ? S.emotion : null;
+  const initEmoPrompt = baseEmo.prompt || null;
+  const initRms = baseEmo.rms;
+  const initEmoPitch = baseEmo.pitch;
+  const initVol = baseEmo.vol;
+  const baseChar = CHARACTER_TONES[S.charTone] || CHARACTER_TONES.default;
+  const initCharKey = S.charTone !== "default" ? S.charTone : null;
+  const initCharPrompt = baseChar.prompt || "";
+  const initVoiceOverride = baseChar.voice || null;
+  const initCharPitch = baseChar.pitch;
+  const initCharRateMult = baseChar.rateMult;
+  const initPitch = Math.max(0.65, Math.min(1.55, initEmoPitch * initCharPitch));
+  const initRate = Math.max(0.58, Math.min(1.50, basePaceRate * baseEmo.rateMult * initCharRateMult));
+  const vObj = activeVoiceObj();
+  const effectiveExtra = [vObj.persona || "", S.extraDir || ""].filter(Boolean).join(". ");
+  if(!t) return {cleanedFullText:"", detectedCues:[], segments:[], primaryMusicId:S.music, primaryEffectId:S.effect, environmentAdapted:false};
+  if(!S.adaptCues){
+    return {
+      cleanedFullText:t, detectedCues:[],
+      segments:[{spokenText:t, leadPauseMs:0, voiceDirection:composeDir(baseStyle, basePacePrompt, initEmoKey, initEmoPrompt, effectiveExtra, initCharPrompt), offlineRate:initRate, offlinePitch:initPitch, offlineVol:initVol, emotionKey:initEmoKey, characterKey:initCharKey, voiceNameOverride:initVoiceOverride, targetRms:initRms, musicId:S.music, musicVolMult:1, effectId:S.effect, appliedCues:[]}],
+      primaryMusicId:S.music, primaryEffectId:S.effect, environmentAdapted:!!(initEmoKey || initCharKey)
+    };
+  }
+  const matches = [...t.matchAll(BRACKET_TAG_RE)];
+  if(!matches.length){
+    const inf = initEmoPrompt ? null : inferNaturalTone(t, baseStyle);
+    const eKey = initEmoKey || inf?.key || null;
+    const ePrompt = initEmoPrompt || inf?.prompt || null;
+    const eRms = initEmoKey ? initRms : (eKey ? EMOTIONS[eKey].rms : 0.16);
+    return {
+      cleanedFullText:t, detectedCues:[],
+      segments:[{spokenText:t, leadPauseMs:0, voiceDirection:composeDir(baseStyle, basePacePrompt, eKey, ePrompt, effectiveExtra, initCharPrompt), offlineRate:initRate, offlinePitch:initPitch, offlineVol:initVol, emotionKey:eKey, characterKey:initCharKey, voiceNameOverride:initVoiceOverride, targetRms:eRms, musicId:S.music, musicVolMult:1, effectId:S.effect, appliedCues:[]}],
+      primaryMusicId:S.music, primaryEffectId:S.effect, environmentAdapted:!!(initEmoKey || initCharKey)
+    };
+  }
+  let aPacePrompt=basePacePrompt, aPaceBase=basePaceRate, aEmoKey=initEmoKey, aEmoPrompt=initEmoPrompt, aEmoRateMult=baseEmo.rateMult, aEmoPitch=initEmoPitch, aRms=initRms, aVol=initVol;
+  let aCharKey=initCharKey, aCharPrompt=initCharPrompt, aVoiceOver=initVoiceOverride, aCharPitch=initCharPitch, aCharRateMult=initCharRateMult;
+  let aMusic=S.music, aMult=1, aEffect=S.effect, aLabels=[], pPause=0, envAd=!!(initEmoKey || initCharKey);
+  const detected = new Set(), rawSegs = [];
+  let cursor = 0;
+  const cleanSeg = s => s.replace(STRAY_EXPLICIT_BRACKET_RE," ").replace(/[\t ]+/g," ").replace(/ *\n */g,"\n").trim().replace(/^[,;:\s]+/,"").trim();
+  for(const m of matches){
+    const rawInside = (m[1] || m[2] || m[3] || "").trim();
+    const isExp = !!(m[1] || m[2]);
+    const treatStyle = isExp || !isSpokenCitationOrHonorificWeb(rawInside);
+    const ev = evalCueTag(rawInside, treatStyle, aEffect);
+    if(!isExp && !ev.isRec && isSpokenCitationOrHonorificWeb(rawInside)) continue;
+    const before = cleanSeg(t.slice(cursor, m.index));
+    cursor = m.index + m[0].length;
+    if(before){
+      const inf = aEmoPrompt ? null : inferNaturalTone(before, baseStyle);
+      const sKey = aEmoKey || inf?.key || null;
+      const sPrompt = aEmoPrompt || inf?.prompt || null;
+      const sRms = aEmoKey ? aRms : (sKey ? EMOTIONS[sKey].rms : 0.16);
+      const sRate = Math.max(0.58, Math.min(1.50, aPaceBase * aEmoRateMult * aCharRateMult));
+      const sPitch = Math.max(0.65, Math.min(1.55, aEmoPitch * aCharPitch));
+      rawSegs.push({spokenText:before, leadPauseMs:pPause, voiceDirection:composeDir(baseStyle, aPacePrompt, sKey, sPrompt, effectiveExtra, aCharPrompt), offlineRate:sRate, offlinePitch:sPitch, offlineVol:aVol, emotionKey:sKey, characterKey:aCharKey, voiceNameOverride:aVoiceOver, targetRms:sRms, musicId:aMusic, musicVolMult:aMult, effectId:aEffect, appliedCues:[...aLabels]});
+      pPause = 0;
+    }
+    rawInside.split(/[,;|/]/).map(x=>x.trim()).filter(Boolean).forEach(p => detected.add(p));
+    if(ev.resetAll){
+      aPacePrompt=basePacePrompt; aPaceBase=basePaceRate; aEmoKey=initEmoKey; aEmoPrompt=initEmoPrompt; aEmoRateMult=baseEmo.rateMult; aEmoPitch=initEmoPitch; aRms=initRms; aVol=initVol;
+      aCharKey=initCharKey; aCharPrompt=initCharPrompt; aVoiceOver=initVoiceOverride; aCharPitch=initCharPitch; aCharRateMult=initCharRateMult;
+      aMusic=S.music; aMult=1; aEffect=S.effect; aLabels=[];
+    } else {
+      const onlyPause = ev.pauseMs>0 && !ev.pacePrompt && !ev.emotionPrompt && !ev.charPrompt && !ev.returnToNarrator && !ev.musicId && !ev.effectId;
+      if(!onlyPause){
+        if(ev.returnToNarrator){
+          aCharKey=initCharKey; aCharPrompt=initCharPrompt; aVoiceOver=initVoiceOverride;
+          aCharPitch=initCharPitch; aCharRateMult=initCharRateMult;
+          if(!ev.emotionPrompt){
+            aEmoKey=initEmoKey; aEmoPrompt=initEmoPrompt; aEmoRateMult=baseEmo.rateMult;
+            aEmoPitch=initEmoPitch; aRms=initRms; aVol=initVol;
+          }
+          envAd = true;
+        }
+        if(ev.emotionPrompt){
+          aEmoKey = ev.emotionKey; aEmoPrompt = ev.emotionPrompt;
+          aEmoRateMult = ev.emotionKey ? EMOTIONS[ev.emotionKey].rateMult : 1.0;
+          aRms = ev.targetRms || 0.16; aEmoPitch = ev.offlinePitch || 1; aVol = ev.offlineVol || 1;
+          envAd = true;
+        }
+        if(ev.charPrompt){
+          aCharKey = ev.charKey; aCharPrompt = ev.charPrompt;
+          aVoiceOver = S.keepNarrator ? initVoiceOverride : ev.charVoice;
+          aCharPitch = ev.charPitch || 1.0; aCharRateMult = ev.charRateMult || 1.0;
+          envAd = true;
+        }
+        if(ev.pacePrompt) aPacePrompt = ev.pacePrompt;
+        if(ev.paceRate != null) aPaceBase = ev.paceRate;
+        if(ev.musicId){ aMusic = ev.musicId; envAd = true; }
+        if(ev.musicMult != null) aMult = ev.musicMult;
+        if(ev.effectId){ aEffect = ev.effectId; envAd = true; }
+        const lbls = rawInside.split(/[,;|/]/).map(x=>x.trim()).filter(p => p && !isPurePause(p));
+        if(lbls.length) aLabels = lbls;
+      }
+    }
+    if(ev.pauseMs > 0) pPause = Math.min(8000, pPause + ev.pauseMs);
+  }
+  const rem = cleanSeg(t.slice(cursor));
+  if(rem){
+    const inf = aEmoPrompt ? null : inferNaturalTone(rem, baseStyle);
+    const sKey = aEmoKey || inf?.key || null;
+    const sPrompt = aEmoPrompt || inf?.prompt || null;
+    const sRms = aEmoKey ? aRms : (sKey ? EMOTIONS[sKey].rms : 0.16);
+    const sRate = Math.max(0.58, Math.min(1.50, aPaceBase * aEmoRateMult * aCharRateMult));
+    const sPitch = Math.max(0.65, Math.min(1.55, aEmoPitch * aCharPitch));
+    rawSegs.push({spokenText:rem, leadPauseMs:pPause, voiceDirection:composeDir(baseStyle, aPacePrompt, sKey, sPrompt, effectiveExtra, aCharPrompt), offlineRate:sRate, offlinePitch:sPitch, offlineVol:aVol, emotionKey:sKey, characterKey:aCharKey, voiceNameOverride:aVoiceOver, targetRms:sRms, musicId:aMusic, musicVolMult:aMult, effectId:aEffect, appliedCues:[...aLabels]});
+  } else if(rawSegs.length === 1 && !rawSegs[0].appliedCues.length){
+    const sRate = Math.max(0.58, Math.min(1.50, aPaceBase * aEmoRateMult * aCharRateMult));
+    const sPitch = Math.max(0.65, Math.min(1.55, aEmoPitch * aCharPitch));
+    rawSegs[0] = {...rawSegs[0], voiceDirection:composeDir(baseStyle, aPacePrompt, aEmoKey, aEmoPrompt, effectiveExtra, aCharPrompt), offlineRate:sRate, offlinePitch:sPitch, offlineVol:aVol, emotionKey:aEmoKey, characterKey:aCharKey, voiceNameOverride:aVoiceOver, targetRms:aRms, musicId:aMusic, musicVolMult:aMult, effectId:aEffect, appliedCues:[...aLabels]};
+  }
+  const merged = [];
+  for(const s of rawSegs){
+    const prev = merged[merged.length - 1];
+    if(prev && !s.leadPauseMs && prev.emotionKey===s.emotionKey && prev.characterKey===s.characterKey && prev.voiceNameOverride===s.voiceNameOverride && prev.voiceDirection===s.voiceDirection && prev.offlineRate===s.offlineRate && prev.musicId===s.musicId && prev.effectId===s.effectId && prev.musicVolMult===s.musicVolMult){
+      prev.spokenText = (prev.spokenText + " " + s.spokenText).trim();
+    } else merged.push(s);
+  }
+  const primaryMusicId = (merged.find(s => s.musicId !== "none")?.musicId) || aMusic;
+  const primaryEffectId = (merged.find(s => s.effectId !== "dry")?.effectId) || aEffect;
+  return {
+    cleanedFullText: merged.map(s=>s.spokenText).join(" ").trim(),
+    detectedCues: [...detected],
+    segments: merged,
+    primaryMusicId, primaryEffectId,
+    environmentAdapted: envAd || merged.some(s => s.musicId!==S.music || s.effectId!==S.effect || !!s.emotionKey || !!s.characterKey)
+  };
+}
+
+function estimateDurSec(plan, paceStr){
+  const text = plan.cleanedFullText || "";
+  if(!text.trim()) return 0;
+  const rate = {"very slowly":.7,"slowly":.85,"at a natural pace":1,"a little faster":1.15}[paceStr] || 1;
+  const words = text.split(/\s+/).filter(Boolean).length || 1;
+  const pauseSec = plan.segments.reduce((a,s) => a + (s.leadPauseMs || 0), 0) / 1000;
+  return Math.max(1, Math.round(Math.max(words * 0.42 / rate, text.length / (11.5 * rate)) + pauseSec));
+}
+
+function esc(s){
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function setBanner(el, msg, cls){
+  if(!msg){ el.className = "banner"; el.textContent = ""; return; }
+  el.textContent = msg;
+  el.className = "banner show " + (cls || "work");
+}
+
+function showCbStatus(msg){
+  $("cbStatus").textContent = msg;
+  clearTimeout(cbTimer);
+  cbTimer = setTimeout(() => { $("cbStatus").textContent = ""; }, 1800);
+}
+
+function pushUndo(text, selStart, selEnd){
+  if(undoStack.length && undoStack[undoStack.length - 1].text === text) return;
+  undoStack.push({text, selStart, selEnd});
+  if(undoStack.length > 25) undoStack.shift();
+  $("cbUndo").disabled = undoStack.length === 0;
+}
+
+function updateHeaderStatus(){
+  const eng = TTS_LABELS[S.ttsm] ? "Auto" : S.ttsm;
+  const lang = LANG_LABELS[S.language] || "Arabic";
+  const v = activeVoiceObj().display;
+  $("hdrStatus").textContent = eng + " · " + lang + " · " + v + " · Emotions & Music FX";
+}
+
+function updateEditorStats(){
+  const t = $("txt").value;
+  const plan = parseNarrationPlan(t);
+  const wc = plan.cleanedFullText ? plan.cleanedFullText.split(/\s+/).filter(Boolean).length : 0;
+  const est = estimateDurSec(plan, S.pace);
+  $("cnt").textContent = wc + " words · " + t.length + " chars" + (est ? " · ~" + est + "s" : "");
+  const hasText = t.length > 0;
+  const hasSel = $("txt").selectionStart !== $("txt").selectionEnd;
+  $("cbCopy").disabled = !hasText;
+  $("cbCut").disabled = !hasText;
+  $("cbSel").disabled = !hasText;
+  $("cbCopy").classList.toggle("hi", hasSel);
+  $("cbCut").classList.toggle("hi", hasSel);
+  $("cbUndo").disabled = undoStack.length === 0;
+  updateCueBanner(plan);
+}
+
+function updateCueBanner(existingPlan){
+  const btn = $("adaptCuesBtn");
+  btn.setAttribute("aria-pressed", String(!!S.adaptCues));
+  btn.classList.toggle("hi", !!S.adaptCues);
+  btn.textContent = S.adaptCues ? "Auto-adapt text ✓" : "Auto-adapt text";
+  for(const b of $("cueBar").querySelectorAll("[data-cue]")){
+    b.style.display = S.adaptCues ? "inline-flex" : "none";
+  }
+  const raw = $("txt").value;
+  const plan = existingPlan || parseNarrationPlan(raw);
+  if(S.adaptCues && plan.detectedCues.length){
+    const preview = plan.detectedCues.slice(0,5).join(" · ") + (plan.detectedCues.length>5 ? " +" + (plan.detectedCues.length-5) : "");
+    const chars = [...new Set(plan.segments.map(s => CHARACTER_TONES[s.characterKey]?.short).filter(Boolean))];
+    const charSummary = chars.length ? "  |  Voices: " + chars.join(" · ") : "";
+    const emos = [...new Set(plan.segments.map(s => EMOTIONS[s.emotionKey]?.short).filter(Boolean))];
+    const emoSummary = emos.length ? "  |  Emotions: " + emos.join(" · ") : "";
+    const env = [
+      plan.primaryMusicId !== "none" ? MUSIC_SHORT[plan.primaryMusicId] : "",
+      plan.primaryEffectId !== "dry" ? EFFECT_SHORT[plan.primaryEffectId] : ""
+    ].filter(Boolean).join(" · ");
+    $("cueBanner").textContent = "Skipped in speech · Adapting " + plan.segments.length + " segment(s): " + preview + charSummary + emoSummary + (env ? "  |  Environment: " + env : "");
+    $("cueBanner").className = "banner show ok";
+    $("cueHint").style.display = "none";
+  } else {
+    const detLang = raw.trim() ? detectDominantLanguage(raw) : null;
+    if(S.adaptCues && detLang){
+      $("cueBanner").textContent = "Auto-adapted for " + LANG_LABELS[detLang] + " · Emotion, pace & cues adapt automatically from text.";
+      $("cueBanner").className = "banner show ok";
+      $("cueHint").style.display = "none";
+    } else {
+      $("cueBanner").className = "banner";
+      $("cueBanner").textContent = "";
+      $("cueHint").style.display = S.adaptCues ? "block" : "none";
+    }
+  }
+}
+
+function fillSel(sel, list, val){
+  sel.innerHTML = "";
+  for(const m of list){
+    const o = document.createElement("option");
+    o.value = m; o.textContent = TTS_LABELS[m] || m;
+    sel.append(o);
+  }
+  if(val && !list.includes(val)){
+    const o = document.createElement("option");
+    o.value = val; o.textContent = TTS_LABELS[val] || val;
+    sel.prepend(o);
+  }
+  sel.value = val || list[0];
+}
+
+function defaultMalayalamCalm(g){ return g === "F" ? "ml_narrator_f" : "ml_narrator_m"; }
+
+function defaultVoiceForCategory(cat, lang = S.language, gender = S.gender){
+  const isF = gender === "F";
+  if(cat === "MALAYALAM") return defaultMalayalamCalm(gender);
+  if(cat === "ALL") return lang === "ml" ? defaultMalayalamCalm(gender) : (isF ? "Vindemiatrix" : "Charon");
+  return isF ? "Vindemiatrix" : "Charon";
+}
+
+function voicesForCategory(cat, lang = S.language){
+  let base;
+  if(cat === "MALAYALAM") base = VOICES.filter(v => v.ml);
+  else if(cat === "ARABIC") base = VOICES.filter(v => v.ar);
+  else if(cat === "ENGLISH") base = VOICES.filter(v => v.en);
+  else base = VOICES;
+
+  if(lang === "ml"){
+    return [...base].sort((a,b) =>
+      ((b.id.startsWith("ml_")?1:0) - (a.id.startsWith("ml_")?1:0)) ||
+      ((b.ml?1:0) - (a.ml?1:0)) ||
+      ((b.calm?1:0) - (a.calm?1:0))
+    );
+  }
+  return cat === "MALAYALAM" ? base : base.filter(v => !v.id.startsWith("ml_"));
+}
+
+function resolveTtsLangCode(lang, styleId, text){
+  let ar=0, ml=0, lat=0;
+  for(const ch of String(text || "")){
+    const c = ch.codePointAt(0);
+    if((c>=0x0600&&c<=0x06FF)||(c>=0x0750&&c<=0x077F)||(c>=0x08A0&&c<=0x08FF)) ar++;
+    else if(c>=0x0D00&&c<=0x0D7F) ml++;
+    else if((c>=65&&c<=90)||(c>=97&&c<=122)) lat++;
+  }
+  const activeScripts = [ar >= 3, ml >= 3, lat >= 6].filter(Boolean).length;
+  if(activeScripts >= 2) return undefined;
+  if(ml >= 3 && ar === 0) return "ml-IN";
+  if(ar >= 3 && ml === 0 && lat < 6) return "ar-XA";
+  if(lat >= 6 && ar === 0 && ml === 0) return "en-US";
+  if(lang === "ml" || styleId === "ml") return "ml-IN";
+  if(lang === "en" || styleId === "en") return "en-US";
+  if(["dua","dhikr","msa"].includes(styleId) || lang === "ar") return "ar-XA";
+  return undefined;
+}
+
+function fillVoices(){
+  const sel = $("voice");
+  sel.innerHTML = "";
+  const catVoices = voicesForCategory(S.voiceCat, S.language);
+  let list = S.calmOnly ? catVoices.filter(v => v.calm) : catVoices;
+  if(!list.length){
+    S.calmOnly = false;
+    $("calmFilterBtn").setAttribute("aria-pressed", "false");
+    $("calmFilterBtn").classList.remove("hi");
+    list = catVoices;
+  }
+  for(const v of list){
+    const o = document.createElement("option");
+    o.value = v.id;
+    o.textContent = v.display + " (" + v.desc + (v.calm ? " · Calm" : "") + ")";
+    sel.append(o);
+  }
+  if(!list.some(v => v.id === S.voice)){
+    const defId = defaultVoiceForCategory(S.voiceCat, S.language, S.gender);
+    S.voice = list.some(v => v.id === defId) ? defId : list[0].id;
+  }
+  S.gender = activeVoiceObj().gender;
+  for(const b of $("genderBar").querySelectorAll("[data-gender]")){
+    b.setAttribute("aria-pressed", String(b.dataset.gender === S.gender));
+  }
+  sel.value = S.voice;
+  updateHeaderStatus();
+}
+
+function syncLanguageAndVoice(lang, lockPaceRespect = true){
+  S.language = lang;
+  for(const b of $("langBar").querySelectorAll("[data-lang]")){
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  }
+  if(lang === "ar" && ["en","ml"].includes(S.style)) S.style = "dua";
+  else if(lang === "en" && ["dua","dhikr","msa","ml"].includes(S.style)) S.style = "en";
+  else if(lang === "ml") S.style = "ml";
+  $("style").value = S.style;
+
+  if(!(lockPaceRespect && userLockedPace)){
+    if(lang === "en" && S.pace === "slowly"){ S.pace = "at a natural pace"; $("pace").value = S.pace; }
+    if(lang === "ml" && S.pace === "a little faster"){ S.pace = "at a natural pace"; $("pace").value = S.pace; }
+  }
+
+  const roleCat = ["ARABIC","ENGLISH","MALAYALAM"].includes(S.voiceCat)
+    ? (lang === "ml" ? "MALAYALAM" : lang === "en" ? "ENGLISH" : "ARABIC")
+    : S.voiceCat;
+  const vInfo = activeVoiceObj();
+  if(lang === "ml" && !vInfo.ml){
+    S.voice = defaultVoiceForCategory(roleCat, "ml", S.gender);
+  } else if(lang !== "ml" && S.voice.startsWith("ml_")){
+    S.voice = defaultVoiceForCategory(roleCat, lang, S.gender);
+  }
+  setVoiceCategory(roleCat, false);
+  updateCueBanner();
+  save();
+}
+
+function setLanguage(lang){
+  if(!LANG_LABELS[lang]) return;
+  userLockedLanguage = true;
+  syncLanguageAndVoice(lang, true);
+}
+
+function setVoiceCategory(cat, syncLangIfGroup = true){
+  const validCats = ["ALL","ARABIC","ENGLISH","MALAYALAM"];
+  S.voiceCat = validCats.includes(cat) ? cat : "ALL";
+  for(const b of $("voiceCats").querySelectorAll("[data-cat]")){
+    b.setAttribute("aria-pressed", String(b.dataset.cat === S.voiceCat));
+    b.classList.toggle("hi", b.dataset.cat === S.voiceCat);
+  }
+  if(syncLangIfGroup && ["ARABIC","ENGLISH","MALAYALAM"].includes(S.voiceCat)){
+    userLockedLanguage = true;
+    const lang = S.voiceCat === "MALAYALAM" ? "ml" : S.voiceCat === "ENGLISH" ? "en" : "ar";
+    syncLanguageAndVoice(lang, true);
+    return;
+  }
+  fillVoices();
+  save();
+}
+
+function syncMusicUi(){
+  const active = S.music !== "none";
+  $("musicVolBox").style.display = active ? "block" : "none";
+  $("previewMusicBtn").style.display = active ? "inline-flex" : "none";
+  const pct = Math.max(10, Math.min(100, Math.round((S.musicVol / 0.35) * 100)));
+  $("musicVolPct").textContent = pct + "%";
+}
+
+function needKey(){
+  if(!S.key){
+    setBanner($("st"), "Add your free Gemini API key in section 4 first.", "err");
+    $("key").focus();
+    return true;
+  }
+  return false;
+}
+
+async function callGemini(path, body, signal){
+  const r = await fetch(API + path, {
+    method: body ? "POST" : "GET",
+    headers: {"x-goog-api-key": S.key, "Content-Type": "application/json"},
+    body: body ? JSON.stringify(body) : undefined,
+    signal
+  });
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok){
+    const m = (j.error && j.error.message) || ("HTTP " + r.status);
+    if(r.status === 429) throw new Error("Gemini Free Tier limit reached (" + m.slice(0, 120) + "). Wait briefly or switch model.");
+    if(r.status === 400 && /API key/i.test(m)) throw new Error("The API key is not valid. Check it in section 4.");
+    if(r.status === 404) throw new Error("Model not found: tap 'Check key & load models' and choose one from the list.");
+    throw new Error(m);
+  }
+  return j;
+}
+
+async function loadModels(){
+  if(!S.key){ setBanner($("kst"), "Paste a key first.", "err"); return; }
+  setBanner($("kst"), "Checking key…", "work");
+  try{
+    let all = [], tok = "";
+    do{
+      const j = await callGemini("models?pageSize=200" + (tok ? "&pageToken=" + tok : ""));
+      all = all.concat(j.models || []);
+      tok = j.nextPageToken || "";
+    }while(tok);
+    const names = all.map(m => m.name.replace("models/",""));
+    const tts = [...new Set([
+      ...names.filter(n => /tts|native-audio|flash-live/i.test(n)),
+      ...TTS_DEFAULT.filter(n => names.includes(n) || /native-audio|live/i.test(n))
+    ])];
+    const txt = names.filter(n => /^gemini-.*flash/i.test(n) && !/tts|image|audio|live|embed|vision/i.test(n));
+    if(tts.length){
+      const ttsWithAuto = ["auto", ...tts];
+      if(S.ttsm !== "auto" && !tts.includes(S.ttsm)) S.ttsm = "auto";
+      fillSel($("ttsm"), ttsWithAuto, S.ttsm);
+    }
+    if(txt.length){
+      if(!txt.includes(S.txtm)) S.txtm = TXT_DEFAULT.find(d => txt.includes(d)) || txt[0];
+      fillSel($("txtm"), txt, S.txtm);
+    }
+    save();
+    setBanner($("kst"), "Key works! " + tts.length + " voice models and " + txt.length + " text models available.", "ok");
+  }catch(e){
+    setBanner($("kst"), e.message, "err");
+  }
+}
+
+async function askText(prompt, isJson){
+  const j = await callGemini("models/" + S.txtm + ":generateContent", {
+    contents:[{parts:[{text:prompt}]}],
+    generationConfig: Object.assign({temperature:0}, isJson ? {responseMimeType:"application/json"} : {})
+  });
+  return (j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+}
+
+async function tashkeel(){
+  if(needKey()) return;
+  const t = $("txt").value.trim();
+  if(!t){ setBanner($("st"), "Type or paste some Arabic text first.", "err"); return; }
+  const b = $("tash"); b.disabled = true;
+  setBanner($("st"), "Adding full tashkeel…", "work");
+  try{
+    const out = await askText(
+      "You are an expert in Arabic grammar (nahw, i'rab) and orthography. Add complete and correct tashkeel (fatha, damma, kasra, sukun, shadda, tanween, and madd where needed) to EVERY Arabic word in the text below, following correct classical Arabic grammar. For Quranic verses, well-known duas and adhkar, use their standard authentic vocalization. Do not translate, explain, add, remove or reorder any words. Leave English words, numbers, punctuation, and any [bracketed] or (parenthesized) narration cues exactly as they are. Return only the vocalized text.\n\nTEXT:\n" + t,
+      false
+    );
+    if(out){
+      pushUndo($("txt").value, $("txt").selectionStart, $("txt").selectionEnd);
+      $("txt").value = out; S.text = out; save(); updateEditorStats();
+      setBanner($("st"), "Tashkeel added. Review it, then generate.", "ok");
+    }
+  }catch(e){ setBanner($("st"), e.message, "err"); }
+  finally{ b.disabled = false; }
+}
+
+const MAX_SCRIPT_BYTES = 2000000;
+const MAX_DOC_BYTES = 12000000;
+const MAX_SCRIPT_CHARS = 120000;
+let uploadedFileInfo = null;
+let pendingDocSource = null;
+let docOutputMode = "narration";
+let docAutoAudio = true;
+
+function bytesToB64Web(bytes){
+  let bin = "";
+  const chunk = 0x8000;
+  for(let i = 0; i < bytes.length; i += chunk){
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
+function detectDocFormatWeb(fileName, mime){
+  const ext = (fileName.split(".").pop() || "").toLowerCase();
+  const m = (mime || "").toLowerCase();
+  if(ext === "pdf" || m === "application/pdf") return "PDF";
+  if(ext === "docx" || m === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") return "DOCX";
+  if(["jpg","jpeg","png","webp"].includes(ext) || ["image/jpeg","image/jpg","image/png","image/webp"].includes(m)) return "IMG";
+  return null;
+}
+
+function resolveImgMimeWeb(fileName, mime){
+  const m = (mime || "").toLowerCase();
+  if(["image/jpeg","image/png","image/webp"].includes(m)) return m;
+  const ext = (fileName.split(".").pop() || "").toLowerCase();
+  return ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg";
+}
+
+async function extractDocxTextWeb(bytes){
+  // Locate word/document.xml inside ZIP local file headers
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const td = new TextDecoder("utf-8");
+  let offset = 0;
+  while(offset + 30 <= bytes.length){
+    if(dv.getUint32(offset, true) !== 0x04034b50) break;
+    const method = dv.getUint16(offset + 8, true);
+    const compSize = dv.getUint32(offset + 18, true);
+    const nameLen = dv.getUint16(offset + 26, true);
+    const extraLen = dv.getUint16(offset + 28, true);
+    const name = td.decode(bytes.subarray(offset + 30, offset + 30 + nameLen));
+    const dataStart = offset + 30 + nameLen + extraLen;
+    const dataEnd = dataStart + compSize;
+    if(name.toLowerCase() === "word/document.xml" && compSize > 0 && dataEnd <= bytes.length){
+      const payload = bytes.subarray(dataStart, dataEnd);
+      let xml = "";
+      if(method === 0){
+        xml = td.decode(payload);
+      } else if(method === 8 && typeof DecompressionStream !== "undefined"){
+        const ds = new DecompressionStream("deflate-raw");
+        const w = ds.writable.getWriter();
+        w.write(payload); w.close();
+        const buf = await new Response(ds.readable).arrayBuffer();
+        xml = td.decode(buf);
+      } else {
+        throw new Error("Could not decompress .docx in this browser. Try PDF or TXT instead.");
+      }
+      const cleaned = xml
+        .replace(/<w:tab[^>]*\/>/g, "\t")
+        .replace(/<w:br[^>]*\/>/g, "\n")
+        .replace(/<\/w:p>/g, "\n\n")
+        .replace(/<\/w:tr>/g, "\n")
+        .replace(/<[^>]+>/g, "")
+        .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+        .replace(/\r\n/g, "\n")
+        .replace(/[ \t]+/g, " ")
+        .replace(/ *\n */g, "\n")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+      return cleaned;
+    }
+    offset = dataEnd > dataStart ? dataEnd : dataStart;
+    if(compSize === 0) break;
+  }
+  throw new Error("Could not read text inside this .docx file.");
+}
+
+function renderUploadedFileCard(){
+  const card = $("uploadedFileCard");
+  if(!uploadedFileInfo){
+    card.classList.remove("show");
+    return;
+  }
+  $("uploadedFileName").textContent = uploadedFileInfo.docTitle || uploadedFileInfo.fileName;
+  $("uploadedFileFmt").textContent = uploadedFileInfo.format;
+  const metaParts = [];
+  if(uploadedFileInfo.docTitle && uploadedFileInfo.docTitle !== uploadedFileInfo.fileName) metaParts.push(uploadedFileInfo.fileName);
+  if(uploadedFileInfo.wordCount > 0) metaParts.push(uploadedFileInfo.wordCount + " words");
+  if(uploadedFileInfo.cueCount > 0) metaParts.push(uploadedFileInfo.cueCount + " tone cues");
+  $("uploadedFileMeta").textContent = metaParts.join(" · ") || "Ready for AI analysis";
+  const sumEl = $("uploadedDocSummary");
+  if(uploadedFileInfo.summary){
+    sumEl.textContent = uploadedFileInfo.summary;
+    sumEl.style.display = "block";
+  } else { sumEl.style.display = "none"; }
+  const ptsEl = $("uploadedDocPoints");
+  if(uploadedFileInfo.keyPoints && uploadedFileInfo.keyPoints.length){
+    ptsEl.innerHTML = uploadedFileInfo.keyPoints.slice(0, 4).map(p => "• " + esc(p)).join("<br>");
+    ptsEl.style.display = "block";
+  } else { ptsEl.style.display = "none"; }
+  for(const b of $("docModeBar").querySelectorAll("[data-docmode]")){
+    b.setAttribute("aria-pressed", String(b.dataset.docmode === docOutputMode));
+  }
+  const ab = $("docAutoAudioBtn");
+  ab.setAttribute("aria-pressed", String(docAutoAudio));
+  ab.textContent = docAutoAudio ? "Auto-create audio ✓" : "Auto-create audio";
+  card.classList.add("show");
+}
+
+function detectScriptFormatWeb(fileName, content){
+  const ext = (fileName.split(".").pop() || "").toLowerCase();
+  if(["srt","vtt","csv","json","md","markdown","txt","text"].includes(ext)){
+    return ext === "markdown" ? "MD" : ext === "text" ? "TXT" : ext.toUpperCase();
+  }
+  const t = content.replace(/^\uFEFF/,"").trimStart();
+  if(/^WEBVTT/i.test(t)) return "VTT";
+  if((t.startsWith("{") || t.startsWith("[")) && /"(text|script|lines|segments)"/.test(t)) return "JSON";
+  if(/^\s*(\d{1,2}:)?\d{2}:\d{2}[,.]\d{3}\s*-->/m.test(t.split("\n").slice(0,8).join("\n"))) return "SRT";
+  return "TXT";
+}
+
+function parseSubTsMs(h, m, s, ms){
+  return (((parseInt(h || "0", 10) * 60 + parseInt(m, 10)) * 60) + parseInt(s, 10)) * 1000 + parseInt(ms, 10);
+}
+
+function parseSubtitlesWeb(content, isVtt){
+  const lines = content.split("\n"), out = [];
+  const tsRe = /^\s*(\d{1,2}:)?(\d{2}):(\d{2})[,.](\d{3})\s*-->\s*(\d{1,2}:)?(\d{2}):(\d{2})[,.](\d{3})(?:.*)?$/;
+  let i = 0, count = 0, prevEnd = null;
+  while(i < lines.length){
+    const line = lines[i].trim();
+    if(isVtt && /^(WEBVTT|NOTE|STYLE|REGION)\b/i.test(line)){
+      i++; while(i < lines.length && lines[i].trim()) i++; continue;
+    }
+    const m = line.match(tsRe);
+    if(m){
+      const startMs = parseSubTsMs(m[1], m[2], m[3], m[4]);
+      const endMs = parseSubTsMs(m[5], m[6], m[7], m[8]);
+      const parts = []; i++;
+      while(i < lines.length && lines[i].trim()){
+        const clean = lines[i]
+          .replace(/\{\\[a-zA-Z][^}]*\}/g, "")
+          .replace(/<\/?[a-zA-Z][^>]*>/g, "")
+          .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+          .trim();
+        if(clean) parts.push(clean);
+        i++;
+      }
+      const txt = parts.join(" ").replace(/\s{2,}/g, " ").trim();
+      if(txt){
+        const gapMs = (prevEnd !== null && startMs > prevEnd) ? Math.min(5000, startMs - prevEnd) : 0;
+        let prefix = "";
+        if(gapMs >= 500){
+          const sec = Math.round(gapMs / 100) / 10;
+          prefix = "[pause " + (sec % 1 === 0 ? sec.toFixed(0) : sec.toFixed(1)) + "s] ";
+        }
+        out.push(prefix + txt);
+        count++; prevEnd = endMs;
+      }
+    } else i++;
+  }
+  return { text: out.join("\n"), count };
+}
+
+function formatJsonEntryWeb(item){
+  if(typeof item === "string") return item.trim() || null;
+  if(!item || typeof item !== "object") return null;
+  const text = ["text","script","content","line","dialogue","message"].map(k => item[k]).find(v => typeof v === "string" && v.trim());
+  if(!text) return null;
+  const emo = ["emotion","tone","mood","feeling"].map(k => item[k]).find(v => typeof v === "string" && v.trim() && v.trim().toLowerCase() !== "natural");
+  const pace = typeof item.pace === "string" && item.pace.trim() && !/^(normal|natural)$/i.test(item.pace.trim()) ? item.pace.trim().toLowerCase() : null;
+  let pauseSec = null;
+  const rawP = item.pause ?? item.pauseSec ?? item.pause_s;
+  if(typeof rawP === "number") pauseSec = rawP;
+  else if(typeof rawP === "string") pauseSec = parseFloat(rawP);
+  else if(item.pauseMs != null) pauseSec = Number(item.pauseMs) / 1000;
+  else if(item.pause_ms != null) pauseSec = Number(item.pause_ms) / 1000;
+  const cues = [];
+  if(pauseSec && pauseSec >= 0.3){
+    const c = Math.min(8, pauseSec);
+    cues.push("pause " + (c % 1 === 0 ? c.toFixed(0) : c.toFixed(1)) + "s");
+  }
+  if(emo) cues.push(emo.trim().toLowerCase());
+  if(pace) cues.push(pace);
+  return (cues.length ? "[" + cues.join(", ") + "] " : "") + text.trim();
+}
+
+function parseCsvRowsWeb(input){
+  const rows = []; let row = [], field = "", inQ = false;
+  for(let i = 0; i < input.length; i++){
+    const ch = input[i];
+    if(inQ){
+      if(ch === '"'){ if(input[i+1] === '"'){ field += '"'; i++; } else inQ = false; }
+      else field += ch;
+    } else if(ch === '"') inQ = true;
+    else if(ch === ","){ row.push(field); field = ""; }
+    else if(ch === "\n"){ row.push(field); field = ""; if(row.some(x => x.trim())) rows.push(row); row = []; }
+    else field += ch;
+  }
+  row.push(field);
+  if(row.some(x => x.trim())) rows.push(row);
+  return rows;
+}
+
+function detectAdaptiveToneLineWeb(line){
+  const l = line.toLowerCase();
+  if(/\b(sobbed|sobbing|weep|weeping|crying|cried|choked up|broke down)\b/.test(l) || /بكى|يبكي|بكاء|കരയ|കരച്ചിൽ/.test(line)) return "cry";
+  if(/\b(tears|sorrow|grief|heartbroken|mourn|lonely|miss you|sadly|sad|pain|loss|lost)\b/.test(l) || /حزن|حزين|دموع|ألم|കണ്ണീർ|ദുഃഖ|സങ്കട|വേദന/.test(line)) return "sad";
+  if(/\b(whisper|whispered|hushed|secret|quietly|softly|shh|low voice)\b/.test(l) || /همس|بهمس|بصوت خافت|മന്ത്രിക്ക|പതിഞ്ഞ സ്വര/.test(line)) return "whisper";
+  if(/\b(shout|shouted|shouting|yell|yelled|scream|screamed|wake up|watch out)\b/.test(l) || (line.match(/[!！]/g)||[]).length >= 2 || /صراخ|يصرخ|بصوت عال|അലറ|ഉച്ചത്തിൽ/.test(line)) return "shout";
+  if(/\b(angry|furious|rage|unacceptable|betrayed|enough|hate)\b/.test(l) || /غضب|غاضب|ദേഷ്യ/.test(line)) return "angry";
+  if(/\b(afraid|scared|terrified|fear|trembling|shadow|darkness|nervous|anxious|danger)\b/.test(l) || /خوف|خائف|ظلام|قلق|ഭയ|ഇരുട്ട്/.test(line)) return "fear";
+  if(/\b(happy|joy|joyful|smiled|smiling|laughed|celebrate|wonderful|excited|thrilled|blessed|delighted)\b/.test(l) || /فرح|سعيد|بفرح|مبروك|സന്തോഷ|ആവേശ/.test(line)) return "happy";
+  if(/\b(suddenly|silence fell|everything changed|moment of truth|destiny|never forget)\b/.test(l) || /فجأة|غموض|പെട്ടെന്ന്/.test(line)) return "dramatic";
+  if(/\b(thank you|grateful|mercy|compassion|forgive|beloved|dear|love|kindness|blessing|pray)\b/.test(l) || /رحمة|محبة|شكرا|آمين|സ്നേഹ|നന്ദി|കരുണ/.test(line)) return "warm";
+  if(/\b(peaceful|serene|stillness|moonlight|gentle breeze|quiet night|calmly)\b/.test(l) || /سلام|سكينة|هادئ|ശാന്ത|സമാധാന/.test(line) || /\.{3}|…/.test(line)) return "calm";
+  return null;
+}
+
+function applyHeuristicTonesWeb(text){
+  const lines = text.split("\n"), out = [];
+  let added = 0, lastEmo = null;
+  for(let i = 0; i < lines.length; i++){
+    const line = lines[i].trim();
+    if(!line){ out.push(""); continue; }
+    if(line.startsWith("[") || line.startsWith("{")){
+      const m = line.match(/^\[([^\]]+)\]/);
+      if(m){
+        const inner = m[1].trim(), low = inner.toLowerCase();
+        const isPauseOnly = low.split(",").every(p => {
+          const s = p.trim();
+          return s.startsWith("pause") || s.startsWith("wait") || /^\d+(\.\d+)?\s*(s|sec|ms)?$/.test(s);
+        });
+        if(isPauseOnly){
+          const rest = line.slice(m[0].length).trimStart();
+          const emo2 = detectAdaptiveToneLineWeb(rest);
+          if(emo2 && emo2 !== lastEmo){
+            out.push("[" + inner + ", " + emo2 + "] " + rest);
+            lastEmo = emo2; added++;
+            continue;
+          }
+        } else {
+          lastEmo = ["cry","sad","whisper","shout","angry","fear","happy","dramatic","warm","calm"].find(e => low.includes(e)) || lastEmo;
+        }
+      }
+      out.push(line); continue;
+    }
+    const emo = detectAdaptiveToneLineWeb(line);
+    const needsPause = i > 0 && out[out.length - 1] === "" && !!emo;
+    if(emo && (emo !== lastEmo || needsPause)){
+      out.push("[" + (needsPause ? "pause 1s, " : "") + emo + "] " + line);
+      lastEmo = emo; added++;
+    } else out.push(line);
+  }
+  return { text: out.join("\n").trim(), added };
+}
+
+function parseScriptFileWeb(fileName, rawContent){
+  const norm = rawContent.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  const wasTruncated = norm.length > MAX_SCRIPT_CHARS;
+  const src = wasTruncated ? norm.slice(0, MAX_SCRIPT_CHARS) : norm;
+  const format = detectScriptFormatWeb(fileName, src);
+  let extracted = "", entryCount = 0;
+  if(format === "SRT" || format === "VTT"){
+    const r = parseSubtitlesWeb(src, format === "VTT"); extracted = r.text; entryCount = r.count;
+  } else if(format === "JSON"){
+    try{
+      const j = JSON.parse(src);
+      const arr = Array.isArray(j) ? j : (j.segments || j.lines || j.entries || j.dialogues || (Array.isArray(j.script) ? j.script : [j]));
+      const items = arr.map(formatJsonEntryWeb).filter(Boolean);
+      if(items.length){ extracted = items.join("\n\n"); entryCount = items.length; }
+      else { extracted = src; entryCount = src.split("\n").filter(x => x.trim()).length; }
+    }catch(_){ extracted = src; entryCount = src.split("\n").filter(x => x.trim()).length; }
+  } else if(format === "CSV"){
+    const rows = parseCsvRowsWeb(src);
+    if(rows.length){
+      const hdr = rows[0].map(h => h.trim().toLowerCase());
+      const tCol = hdr.findIndex(h => ["text","script","line","content","dialogue","message","sentence"].includes(h));
+      const eCol = hdr.findIndex(h => ["emotion","tone","mood","feeling"].includes(h));
+      const pCol = hdr.findIndex(h => ["pace","speed"].includes(h));
+      const wCol = hdr.findIndex(h => ["pause","pause_s","pausesec","pause_ms","pausems","delay"].includes(h));
+      const data = tCol >= 0 ? rows.slice(1) : rows;
+      const col = tCol >= 0 ? tCol : 0;
+      const items = [];
+      for(const r of data){
+        const t = (r[col] || "").trim(); if(!t) continue;
+        const cues = [];
+        if(wCol >= 0 && r[wCol]){
+          const num = parseFloat(r[wCol]);
+          const sec = (hdr[wCol].includes("ms") || /ms$/i.test(r[wCol].trim())) ? num / 1000 : num;
+          if(sec >= 0.3){ const c = Math.min(8, sec); cues.push("pause " + (c % 1 === 0 ? c.toFixed(0) : c.toFixed(1)) + "s"); }
+        }
+        if(eCol >= 0 && r[eCol] && !/^(natural|neutral)$/i.test(r[eCol].trim())) cues.push(r[eCol].trim().toLowerCase());
+        if(pCol >= 0 && r[pCol] && !/^(normal|natural)$/i.test(r[pCol].trim())) cues.push(r[pCol].trim().toLowerCase());
+        items.push((cues.length ? "[" + cues.join(", ") + "] " : "") + t);
+      }
+      extracted = items.join("\n\n"); entryCount = items.length;
+    }
+  } else {
+    const cleanLines = src.split("\n").map(l => {
+      let s = l.trim();
+      if(format === "MD" && s) s = s.replace(/^#{1,6}\s+/, "").replace(/^\s*[-*+]\s+/, "").replace(/(\*\*|__|\*|_|`)/g, "").trim();
+      return s;
+    });
+    const collapsed = []; let blank = false;
+    for(const l of cleanLines){
+      if(!l){ if(!blank && collapsed.length) collapsed.push(""); blank = true; }
+      else { collapsed.push(l); blank = false; }
+    }
+    extracted = collapsed.join("\n").trim();
+    entryCount = collapsed.filter(Boolean).length;
+  }
+  const clean = extracted.trim();
+  if(!clean) throw new Error("No readable spoken text was found in this file.");
+  const cueMatches = clean.match(/\[[^\[\]\r\n]+\]/g) || [];
+  const hasEmoCue = cueMatches.some(c => {
+    const inner = c.slice(1,-1).toLowerCase();
+    return !inner.startsWith("pause") && !inner.startsWith("wait") && !/^\d+(\.\d+)?\s*(s|sec|ms)?$/.test(inner);
+  });
+  const adapted = hasEmoCue ? { text: clean, added: 0 } : applyHeuristicTonesWeb(clean);
+  const words = adapted.text.replace(/\[[^\[\]\r\n]+\]/g, " ").trim().split(/\s+/).filter(Boolean).length;
+  return {
+    fileName: fileName || ("script." + format.toLowerCase()),
+    format,
+    scriptText: adapted.text,
+    entryCount: Math.max(1, entryCount),
+    wordCount: words,
+    cueCount: cueMatches.length + adapted.added,
+    autoAddedToneCount: adapted.added,
+    wasTruncated
+  };
+}
+
+async function analyzeDocWithAiWeb(sourceOverride){
+  if(needKey()) return;
+  const src = sourceOverride || pendingDocSource || ($("txt").value.trim() ? {
+    fileName: uploadedFileInfo?.fileName || "script.txt",
+    format: uploadedFileInfo?.format || "TXT",
+    extractedText: $("txt").value.trim()
+  } : null);
+  if(!src){ setBanner($("st"), "Upload a document or type some text first.", "err"); return; }
+
+  const modeInstructions = {
+    narration: "Turn the document's content into an engaging, natural, expressive spoken narration script covering all main sections faithfully (roughly 120–450 words depending on document length).",
+    summary: "Write a clear, warm, concise spoken summary script (about 80–200 words) capturing the core message and most important facts.",
+    key_points: "Write a spoken takeaway script presenting the top 3 to 6 key points smoothly in natural sentences separated by [pause 1s] cues."
+  };
+
+  const b = $("aiAnalyzeDocBtn"); b.disabled = true;
+  setBanner($("st"), "AI is analyzing " + src.fileName + " & generating narration script…", "work");
+  try{
+    const parts = [];
+    if(src.inlineBase64 && src.inlineMime){
+      parts.push({ inlineData: { mimeType: src.inlineMime, data: src.inlineBase64 } });
+    }
+    parts.push({
+      text:
+        "You are an expert multilingual document analyst, full-studio audio environment director, and expressive voice-over scriptwriter (Arabic, English, Malayalam).\n" +
+        'Analyze the uploaded document named "' + src.fileName + '" and return JSON with keys: title, detectedLanguage ("ar"|"en"|"ml"), summary, keyPoints (array of 3-5 short strings), narrationScript, recommendedStyleId, recommendedVoiceName, recommendedCharacterToneId, recommendedEmotionId, recommendedPaceId, recommendedExtraDirection, recommendedMusicId, recommendedEffectId, recommendedMusicVolume, suggestedKeepNarrator, and environmentSummary.\n' +
+        "STUDIO VOICE CATALOG:\n" + voiceCatalogPromptWeb() + "\n" +
+        "TASK: " + (modeInstructions[docOutputMode] || modeInstructions.narration) + "\n" +
+        "RULES:\n- Keep narrationScript in the document's primary language (Arabic/English/Malayalam; translate to English if another language).\n" +
+        "- Insert inline adaptive bracket cues where scene atmosphere, acoustics, speaker voice, emotion, pace, or pauses naturally shift:\n" +
+        "  * Music/atmosphere: [night], [dawn], [oud], [piano], [no music]\n" +
+        "  * Room acoustics: [hall], [soft room], [radio], [studio warm], [dry]\n" +
+        "  * Voices & narrator return: [narrator], [kid], [young man], [young woman], [man], [woman], [old man], [old woman]\n" +
+        "  * Emotions: [sad], [whisper], [cry], [shout], [happy], [angry], [fear], [calm], [dramatic], [warm]\n" +
+        "  * Pace & pauses: [slow], [very slow], [fast], [pause 0.8s], [pause 1s], [pause 1.5s], [pause 2s]\n" +
+        "- Only use character tags when the document has clear quoted dialogue; otherwise keep [narrator].\n" +
+        "- Configure ALL studio controls: recommendedStyleId (dua|dhikr|story|msa|en|ml|plain), recommendedVoiceName (exact ID from catalog), recommendedCharacterToneId (default|kid|young_man|young_woman|man|woman|old_man|old_woman), recommendedEmotionId (natural|sad|whisper|cry|shout|angry|fear|happy|calm|dramatic|warm), recommendedPaceId (very slowly|slowly|at a natural pace|a little faster), recommendedExtraDirection (<=140 chars), recommendedMusicId (none|calm_oud|soft_piano|nature_dawn|night_ambient), recommendedEffectId (dry|warm|soft_room|masjid_hall|radio), recommendedMusicVolume (0.08-0.28), suggestedKeepNarrator, and a short 1-sentence environmentSummary.\n" +
+        "- Do NOT include markdown bullets or hashes.\n" +
+        (src.extractedText ? "\nDOCUMENT TEXT:\n" + src.extractedText.slice(0, 60000) : "")
+    });
+    const j = await callGemini("models/" + S.txtm + ":generateContent", {
+      contents: [{ parts }],
+      generationConfig: {
+        temperature: 0.35,
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: "OBJECT",
+          properties: {
+            title: { type: "STRING" },
+            detectedLanguage: { type: "STRING", enum: ["ar","en","ml"] },
+            summary: { type: "STRING" },
+            keyPoints: { type: "ARRAY", items: { type: "STRING" } },
+            narrationScript: { type: "STRING" },
+            recommendedStyleId: { type: "STRING", enum: ["dua","dhikr","story","msa","en","ml","plain"] },
+            recommendedVoiceName: { type: "STRING" },
+            recommendedCharacterToneId: { type: "STRING", enum: ["default","kid","young_man","young_woman","man","woman","old_man","old_woman"] },
+            recommendedEmotionId: { type: "STRING", enum: ["natural","sad","whisper","cry","shout","angry","fear","happy","calm","dramatic","warm"] },
+            recommendedPaceId: { type: "STRING", enum: ["very slowly","slowly","at a natural pace","a little faster"] },
+            recommendedExtraDirection: { type: "STRING" },
+            recommendedMusicId: { type: "STRING", enum: ["none","calm_oud","soft_piano","nature_dawn","night_ambient"] },
+            recommendedEffectId: { type: "STRING", enum: ["dry","warm","soft_room","masjid_hall","radio"] },
+            recommendedMusicVolume: { type: "NUMBER" },
+            suggestedKeepNarrator: { type: "BOOLEAN" },
+            environmentSummary: { type: "STRING" }
+          }
+        }
+      }
+    });
+    const raw = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+    const res = JSON.parse(raw.replace(/^```json|```$/g, "").trim());
+    if(!res.narrationScript || !res.narrationScript.trim()) throw new Error("AI did not return a narration script.");
+    pushUndo($("txt").value, $("txt").selectionStart, $("txt").selectionEnd);
+    lastEnvSnapshot = snapshotStudioWeb();
+    S.adaptCues = true;
+    userLockedLanguage = false;
+    $("txt").value = res.narrationScript.trim();
+    S.text = res.narrationScript.trim();
+    const cueCount = (S.text.match(/\[[^\[\]\r\n]+\]/g) || []).length;
+    const envApplied = applyEnvironmentSettingsWeb(res, cueCount);
+    const words = S.text.replace(/\[[^\[\]\r\n]+\]/g, " ").trim().split(/\s+/).filter(Boolean).length;
+    uploadedFileInfo = {
+      fileName: src.fileName,
+      format: src.format,
+      entryCount: (res.keyPoints || []).length || 1,
+      wordCount: words,
+      cueCount,
+      docTitle: res.title || src.fileName,
+      summary: res.summary || "",
+      keyPoints: Array.isArray(res.keyPoints) ? res.keyPoints : []
+    };
+    renderUploadedFileCard();
+    updateEditorStats();
+    save();
+    if(docAutoAudio){
+      setBanner($("st"), "Studio upgraded for " + src.fileName + " (" + envApplied.musicLabel + " · " + envApplied.effectLabel + ") — generating audio…", "work");
+      await generate();
+    } else {
+      setBanner($("st"), "Studio upgraded for " + src.fileName + " (" + words + " words, " + cueCount + " cues). " + envApplied.summary, "ok");
+    }
+  }catch(e){
+    setBanner($("st"), e.message || "Could not analyze document.", "err");
+  }finally{
+    b.disabled = false;
+  }
+}
+
+async function handleScriptFileUpload(file){
+  if(!file) return;
+  const docFormat = detectDocFormatWeb(file.name, file.type);
+  const maxBytes = docFormat ? MAX_DOC_BYTES : MAX_SCRIPT_BYTES;
+  if(file.size > maxBytes){
+    setBanner($("st"), "File is too large (max " + (maxBytes / 1000000) + " MB). Please upload a smaller file.", "err");
+    return;
+  }
+  try{
+    const buf = await file.arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    if(docFormat === "PDF" || docFormat === "IMG"){
+      pendingDocSource = {
+        fileName: file.name,
+        format: docFormat,
+        inlineBase64: bytesToB64Web(bytes),
+        inlineMime: docFormat === "PDF" ? "application/pdf" : resolveImgMimeWeb(file.name, file.type)
+      };
+      uploadedFileInfo = { fileName: file.name, format: docFormat, entryCount: 1, wordCount: 0, cueCount: 0 };
+      renderUploadedFileCard();
+      await analyzeDocWithAiWeb(pendingDocSource);
+      return;
+    }
+    if(docFormat === "DOCX"){
+      const extracted = await extractDocxTextWeb(bytes);
+      if(!extracted) throw new Error("No readable text found inside this .docx file.");
+      pendingDocSource = { fileName: file.name, format: "DOCX", extractedText: extracted };
+      uploadedFileInfo = { fileName: file.name, format: "DOCX", entryCount: 1, wordCount: extracted.split(/\s+/).filter(Boolean).length, cueCount: 0 };
+      renderUploadedFileCard();
+      if(S.key){
+        await analyzeDocWithAiWeb(pendingDocSource);
+      } else {
+        const adapted = applyHeuristicTonesWeb(extracted);
+        $("txt").value = adapted.text; S.text = adapted.text; S.adaptCues = true;
+        updateEditorStats(); save();
+        setBanner($("st"), "Loaded " + file.name + " (.docx). Add your Gemini key in section 4 for AI analysis & audio.", "ok");
+      }
+      return;
+    }
+    const checkLen = Math.min(bytes.length, 4096);
+    let bad = 0;
+    for(let i = 0; i < checkLen; i++){
+      if(bytes[i] === 0){ bad = checkLen; break; }
+      if(bytes[i] < 9 || (bytes[i] >= 14 && bytes[i] <= 31 && bytes[i] !== 27)) bad++;
+    }
+    if(checkLen > 0 && bad / checkLen > 0.08){
+      setBanner($("st"), "Unsupported file type. Upload a PDF, DOCX, image, TXT, SRT, VTT, MD, CSV, or JSON file.", "err");
+      return;
+    }
+    const textContent = new TextDecoder("utf-8").decode(bytes);
+    const parsed = parseScriptFileWeb(file.name, textContent);
+    pendingDocSource = { fileName: parsed.fileName, format: parsed.format, extractedText: parsed.scriptText };
+    pushUndo($("txt").value, $("txt").selectionStart, $("txt").selectionEnd);
+    S.adaptCues = true;
+    userLockedLanguage = false;
+    $("txt").value = parsed.scriptText;
+    S.text = parsed.scriptText;
+    $("vocabOut").innerHTML = "";
+    const detLang = detectDominantLanguage(parsed.scriptText);
+    if(detLang && detLang !== S.language) syncLanguageAndVoice(detLang, true);
+    uploadedFileInfo = parsed;
+    renderUploadedFileCard();
+    updateEditorStats();
+    save();
+    const note = parsed.autoAddedToneCount > 0
+      ? " · auto-added " + parsed.autoAddedToneCount + " adaptive tone cues"
+      : (parsed.cueCount > 0 ? " · kept " + parsed.cueCount + " cue(s)" : " · tap AI adapt env or AI analyze");
+    setBanner($("st"), "Loaded " + parsed.fileName + " (" + parsed.format + ", " + parsed.wordCount + " words)" + note + (parsed.wasTruncated ? " (truncated)" : ""), "ok");
+  }catch(e){
+    setBanner($("st"), e.message || "Could not load file.", "err");
+  }finally{
+    $("scriptFileInput").value = "";
+  }
+}
+
+function voiceCatalogPromptWeb(){
+  return VOICES.map(v => v.id + " (" + v.gender + ", " + v.desc + (v.ml ? ", good-for-ml" : ", ar/en") + ")").join("; ");
+}
+
+function snapshotStudioWeb(){
+  return {
+    text: S.text, language: S.language, gender: S.gender, voiceCat: S.voiceCat, voice: S.voice,
+    style: S.style, charTone: S.charTone, keepNarrator: !!S.keepNarrator, emotion: S.emotion,
+    pace: S.pace, extraDir: S.extraDir || "", music: S.music, musicVol: S.musicVol,
+    effect: S.effect, adaptCues: S.adaptCues
+  };
+}
+
+function renderEnvSummaryWeb(summary, badges){
+  const card = $("envSummaryCard");
+  if(!card) return;
+  $("envSummaryText").textContent = summary;
+  $("envSummaryBadges").innerHTML = badges.map(b =>
+    '<span style="font-size:11px;padding:3px 9px;border-radius:999px;background:var(--card);border:1px solid var(--bd)">' + esc(b) + '</span>'
+  ).join("");
+  if($("envSummaryUndoBtn")) $("envSummaryUndoBtn").style.display = lastEnvSnapshot ? "inline-flex" : "none";
+  card.style.display = "block";
+}
+
+function undoEnvUpgradeWeb(){
+  if(!lastEnvSnapshot) return;
+  const snap = lastEnvSnapshot;
+  lastEnvSnapshot = null;
+  Object.assign(S, snap);
+  $("txt").value = snap.text;
+  $("style").value = snap.style;
+  $("charTone").value = snap.charTone;
+  $("emotion").value = snap.emotion;
+  $("pace").value = snap.pace;
+  $("music").value = snap.music;
+  $("musicVol").value = Number(snap.musicVol).toFixed(2);
+  $("effect").value = snap.effect;
+  $("keepNarratorBtn").setAttribute("aria-pressed", String(!!S.keepNarrator));
+  $("keepNarratorBtn").classList.toggle("hi", !!S.keepNarrator);
+  $("keepNarratorBtn").textContent = S.keepNarrator ? "Continue narrator voice ✓" : "Continue narrator voice";
+  for(const b of $("langBar").querySelectorAll("[data-lang]")){
+    b.setAttribute("aria-pressed", String(b.dataset.lang === S.language));
+  }
+  setVoiceCategory(S.voiceCat, false);
+  syncMusicUi();
+  updateEditorStats();
+  save();
+  if($("envSummaryCard")) $("envSummaryCard").style.display = "none";
+  setBanner($("st"), "Restored previous studio settings.", "ok");
+}
+
+function applyEnvironmentSettingsWeb(res, cueCount = 0){
+  const musicLabels = MUSIC_SHORT;
+  const effectLabels = EFFECT_SHORT;
+  const validStyles = ["dua","dhikr","story","msa","en","ml","plain"];
+  const validPaces = ["very slowly","slowly","at a natural pace","a little faster"];
+  const paceShort = {"very slowly":"Very slow","slowly":"Slow","at a natural pace":"Normal","a little faster":"Fast"};
+
+  const normLang = String(res.detectedLanguage || "").trim().toLowerCase();
+  const validLang = ["ar","en","ml"].includes(normLang) ? normLang : S.language;
+  const normStyle = String(res.recommendedStyleId || "").trim().toLowerCase();
+  const validStyle = validStyles.includes(normStyle) ? normStyle : (validLang === "ml" ? "ml" : S.style);
+  const rawVoice = String(res.recommendedVoiceName || "").trim();
+  const foundVoice = VOICES.find(v => v.id.toLowerCase() === rawVoice.toLowerCase());
+  const validVoice = foundVoice ? foundVoice.id : S.voice;
+  const normChar = String(res.recommendedCharacterToneId || "").trim().toLowerCase();
+  const validChar = CHARACTER_TONES[normChar] ? normChar : S.charTone;
+  const normEmotion = String(res.recommendedEmotionId || "").trim().toLowerCase();
+  const validEmotion = EMOTIONS[normEmotion] ? normEmotion : S.emotion;
+  const normPace = String(res.recommendedPaceId || "").trim().toLowerCase();
+  const validPace = validPaces.includes(normPace) ? normPace : S.pace;
+  const safeExtra = String(res.recommendedExtraDirection || "").trim().slice(0, 240);
+  const normMusic = String(res.recommendedMusicId || "none").trim().toLowerCase();
+  const validMusic = Object.prototype.hasOwnProperty.call(musicLabels, normMusic) ? normMusic : "none";
+  const normEffect = String(res.recommendedEffectId || "dry").trim().toLowerCase();
+  const validEffect = Object.prototype.hasOwnProperty.call(effectLabels, normEffect) ? normEffect : "dry";
+  const rawVol = Number(res.recommendedMusicVolume);
+  const safeVol = Number.isFinite(rawVol) && rawVol > 0 ? Math.max(0.05, Math.min(0.35, rawVol)) : 0.18;
+
+  S.language = validLang;
+  S.voiceCat = "ALL";
+  S.voice = validVoice;
+  S.gender = (VOICES.find(v => v.id === validVoice) || activeVoiceObj()).gender;
+  S.style = validStyle;
+  S.charTone = validChar;
+  S.keepNarrator = !!S.keepNarrator || !!res.suggestedKeepNarrator;
+  S.emotion = validEmotion;
+  S.pace = validPace;
+  S.extraDir = safeExtra;
+  S.music = validMusic;
+  S.effect = validEffect;
+  if(validMusic !== "none"){
+    S.musicVol = safeVol;
+    $("musicVol").value = safeVol.toFixed(2);
+  }
+
+  for(const b of $("langBar").querySelectorAll("[data-lang]")){
+    b.setAttribute("aria-pressed", String(b.dataset.lang === validLang));
+  }
+  $("style").value = validStyle;
+  $("charTone").value = validChar;
+  $("emotion").value = validEmotion;
+  $("pace").value = validPace;
+  $("music").value = validMusic;
+  $("effect").value = validEffect;
+  $("keepNarratorBtn").setAttribute("aria-pressed", String(!!S.keepNarrator));
+  $("keepNarratorBtn").classList.toggle("hi", !!S.keepNarrator);
+  $("keepNarratorBtn").textContent = S.keepNarrator ? "Continue narrator voice ✓" : "Continue narrator voice";
+  setVoiceCategory("ALL", false);
+  syncMusicUi();
+
+  const voiceDisp = (VOICES.find(v => v.id === validVoice) || activeVoiceObj()).display;
+  const musicPct = Math.max(10, Math.min(100, Math.round((S.musicVol / 0.35) * 100)));
+  const musicBadge = validMusic === "none" ? "No music" : (musicLabels[validMusic] + " " + musicPct + "%");
+  const badges = [LANG_LABELS[validLang] || validLang, voiceDisp, STYLE_SHORT[validStyle] || validStyle, (paceShort[validPace] || validPace) + " pace"];
+  if(validEmotion !== "natural") badges.push(validEmotion);
+  if(validChar !== "default") badges.push(validChar.replace(/_/g, " "));
+  if(S.keepNarrator) badges.push("Narrator locked");
+  badges.push(musicBadge, effectLabels[validEffect]);
+  if(cueCount > 0) badges.push(cueCount + " cues");
+  const summary = String(res.environmentSummary || "").trim() ||
+    ("Applied " + voiceDisp + " with " + musicBadge + " and " + effectLabels[validEffect] + " acoustics.");
+  renderEnvSummaryWeb(summary, badges);
+
+  return {
+    language: validLang,
+    voice: validVoice,
+    style: validStyle,
+    musicId: validMusic,
+    effectId: validEffect,
+    musicVol: safeVol,
+    musicLabel: musicLabels[validMusic],
+    effectLabel: effectLabels[validEffect],
+    badges,
+    summary
+  };
+}
+
+async function adaptTonesAi(){
+  if(needKey()) return;
+  const t = $("txt").value.trim();
+  if(!t){ setBanner($("st"), "Type, paste, or upload a script first.", "err"); return; }
+  const b1 = $("adaptTonesAiBtn"), b2 = $("fileAiTonesBtn");
+  b1.disabled = true; b2.disabled = true;
+  setBanner($("st"), "Upgrading full studio: voice, style, pace, emotion, music, acoustics & cues…", "work");
+  try{
+    S.adaptCues = true;
+    const narratorRule = S.keepNarrator
+      ? "The user enabled 'Continue narrator voice': keep one continuous storyteller mood (suggestedKeepNarrator = true), use character cues only as acting directions, and insert [narrator] when returning to neutral narration."
+      : "When dialogue clearly switches speaker age/gender, insert [kid], [young man], [young woman], [man], [woman], [old man], or [old woman], and ALWAYS insert [narrator] when narration resumes.";
+    const prompt =
+      "You are an executive audio director upgrading the ENTIRE voice studio application for the script below (Arabic, English, or Malayalam).\n" +
+      "Configure ALL studio controls AND insert inline environment cues in taggedScript. Return JSON matching the schema.\n" +
+      "STUDIO VOICE CATALOG:\n" + voiceCatalogPromptWeb() + "\n" +
+      "CONTROLS TO CONFIGURE:\n" +
+      "- detectedLanguage: ar | en | ml\n" +
+      "- recommendedStyleId: dua | dhikr | story | msa | en | ml | plain\n" +
+      "- recommendedVoiceName: exact ID from catalog\n" +
+      "- recommendedCharacterToneId: default | kid | young_man | young_woman | man | woman | old_man | old_woman\n" +
+      "- recommendedEmotionId: natural | sad | whisper | cry | shout | angry | fear | happy | calm | dramatic | warm\n" +
+      "- recommendedPaceId: very slowly | slowly | at a natural pace | a little faster\n" +
+      "- recommendedExtraDirection: one crisp sentence <=140 chars\n" +
+      "- recommendedMusicId: none | calm_oud | soft_piano | nature_dawn | night_ambient\n" +
+      "- recommendedEffectId: dry | warm | soft_room | masjid_hall | radio\n" +
+      "- recommendedMusicVolume: 0.08 to 0.28 (0.18 default)\n" +
+      "- " + narratorRule + "\n" +
+      "ALLOWED INLINE TAGS:\n" +
+      "- Music: [night], [dawn], [oud], [piano], [no music]\n" +
+      "- Acoustics: [hall], [soft room], [radio], [studio warm], [dry]\n" +
+      "- Voices: [narrator], [kid], [young man], [young woman], [man], [woman], [old man], [old woman]\n" +
+      "- Emotions: [sad], [whisper], [cry], [shout], [happy], [angry], [fear], [calm], [dramatic], [warm]\n" +
+      "- Pace & pauses: [slow], [very slow], [fast], [pause 0.8s], [pause 1s], [pause 1.5s], [pause 2s]\n" +
+      "CRITICAL RULES:\n" +
+      "- Keep EVERY spoken word in taggedScript 100% verbatim in its original language, spelling, tashkeel, punctuation, and order.\n" +
+      "- PRESERVE any existing custom parenthetical/bracket style directions already written by the user; add missing cues cleanly alongside them.\n" +
+      "- Do NOT translate, rewrite, summarize, or add commentary inside taggedScript.\n" +
+      "- environmentSummary must be one crisp plain-English sentence.\n\nSCRIPT:\n" + t;
+    const j = await callGemini("models/" + S.txtm + ":generateContent", {
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.25,
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: "OBJECT",
+          properties: {
+            taggedScript: { type: "STRING" },
+            detectedLanguage: { type: "STRING", enum: ["ar","en","ml"] },
+            recommendedStyleId: { type: "STRING", enum: ["dua","dhikr","story","msa","en","ml","plain"] },
+            recommendedVoiceName: { type: "STRING" },
+            recommendedCharacterToneId: { type: "STRING", enum: ["default","kid","young_man","young_woman","man","woman","old_man","old_woman"] },
+            recommendedEmotionId: { type: "STRING", enum: ["natural","sad","whisper","cry","shout","angry","fear","happy","calm","dramatic","warm"] },
+            recommendedPaceId: { type: "STRING", enum: ["very slowly","slowly","at a natural pace","a little faster"] },
+            recommendedExtraDirection: { type: "STRING" },
+            recommendedMusicId: { type: "STRING", enum: ["none","calm_oud","soft_piano","nature_dawn","night_ambient"] },
+            recommendedEffectId: { type: "STRING", enum: ["dry","warm","soft_room","masjid_hall","radio"] },
+            recommendedMusicVolume: { type: "NUMBER" },
+            suggestedKeepNarrator: { type: "BOOLEAN" },
+            environmentSummary: { type: "STRING" }
+          }
+        }
+      }
+    });
+    const raw = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+    const res = JSON.parse(raw.replace(/^```json|```$/g, "").trim());
+    const out = String(res.taggedScript || "").trim();
+    if(!out) throw new Error("AI did not return an adapted script.");
+    pushUndo($("txt").value, $("txt").selectionStart, $("txt").selectionEnd);
+    lastEnvSnapshot = snapshotStudioWeb();
+    userLockedLanguage = false;
+    $("txt").value = out; S.text = out;
+    const cueCount = (out.match(/\[[^\[\]\r\n]+\]/g) || []).length;
+    const envApplied = applyEnvironmentSettingsWeb(res, cueCount);
+    save(); updateEditorStats();
+    if(uploadedFileInfo){ uploadedFileInfo.cueCount = cueCount; renderUploadedFileCard(); }
+    setBanner($("st"), "Studio upgraded (" + envApplied.badges.length + " settings). " + envApplied.summary, "ok");
+  }catch(e){ setBanner($("st"), e.message || "Could not adapt environment right now.", "err"); }
+  finally{ b1.disabled = false; b2.disabled = false; }
+}
+
+async function vocab(){
+  if(needKey()) return;
+  const t = parseNarrationPlan($("txt").value).cleanedFullText || $("txt").value.trim();
+  if(!t){ setBanner($("st"), "Type or paste some Arabic text first.", "err"); return; }
+  const b = $("vocab"); b.disabled = true;
+  setBanner($("st"), "Looking up Arabic pronunciation & meanings…", "work");
+  try{
+    const out = await askText(
+      'For the Arabic words in the text below (skip very common particles, max 25 words), return a JSON array of objects with keys "arabic" (the word with full tashkeel), "say" (simple English transliteration, using \' for hamza and 3 for ayn, capital H for strong ha), "meaning" (short English meaning) and "tip" (one short pronunciation tip about the hardest letter, or empty). TEXT:\n' + t,
+      true
+    );
+    let arr = [];
+    try{ arr = JSON.parse(out.replace(/^```json|```$/g,"")); }
+    catch(_){ throw new Error("Could not parse word helper response, try again."); }
+    $("vocabOut").innerHTML = '<div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Word</th><th>Say it</th><th>Meaning</th><th>Tip</th></tr></thead><tbody>' +
+      arr.map(w => "<tr><td class=a>"+esc(w.arabic)+"</td><td>"+esc(w.say)+"</td><td>"+esc(w.meaning)+"</td><td class=hint>"+esc(w.tip)+"</td></tr>").join("") +
+      '</tbody></table></div><div class="row" style="margin-top:8px"><button class="chip" id="vclose">Hide words</button></div>';
+    $("vclose").onclick = () => { $("vocabOut").innerHTML = ""; };
+    setBanner($("st"), "", "");
+  }catch(e){ setBanner($("st"), e.message, "err"); }
+  finally{ b.disabled = false; }
+}
+
+function splitChunks(t, max=3500){
+  const parts = t.replace(/\r/g,"").split(/(?<=[.!?؟۔\n،])\s*/);
+  const out = []; let cur = "";
+  for(const p of parts){
+    if((cur + " " + p).length > max && cur){ out.push(cur.trim()); cur = p; }
+    else cur += (cur ? " " : "") + p;
+  }
+  if(cur.trim()) out.push(cur.trim());
+  return out.flatMap(c => { const r=[]; for(let i=0;i<c.length;i+=max) r.push(c.slice(i,i+max)); return r; });
+}
+
+function b64ToBytes(s){
+  const bin = atob(s); const u = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+
+function extractPcm16(u, mime){
+  let rate = +((mime || "").match(/rate=(\d+)/) || [])[1] || 24000, off = 0, len = u.length;
+  const dv = new DataView(u.buffer);
+  if(u.length >= 44 && u[0]===82 && u[1]===73 && u[2]===70 && u[3]===70){
+    rate = dv.getUint32(24, true);
+    let p = 12;
+    while(p < u.length - 8){
+      const id = String.fromCharCode(u[p],u[p+1],u[p+2],u[p+3]);
+      const sz = dv.getUint32(p+4, true);
+      if(id === "data"){ off = p + 8; len = Math.min(sz, u.length - off); break; }
+      p += 8 + sz;
+    }
+  }
+  const n = Math.floor(len / 2), pcm = new Int16Array(n);
+  for(let i=0;i<n;i++) pcm[i] = dv.getInt16(off + i*2, true);
+  return {pcm, rate};
+}
+
+function encodeWavBlob(pcm, rate){
+  const b = new ArrayBuffer(44 + pcm.length * 2), v = new DataView(b);
+  const w = (o, s) => { for(let i=0;i<s.length;i++) v.setUint8(o+i, s.charCodeAt(i)); };
+  w(0,"RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); w(8,"WAVEfmt ");
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,rate,true); v.setUint32(28,rate*2,true);
+  v.setUint16(32,2,true); v.setUint16(34,16,true);
+  w(36,"data"); v.setUint32(40, pcm.length * 2, true);
+  new Int16Array(b, 44).set(pcm);
+  return new Blob([b], {type:"audio/wav"});
+}
+
+function encodeMp3Blob(pcm, rate){
+  if(typeof lamejs === "undefined") throw new Error("MP3 encoder unavailable offline. Download WAV instead.");
+  const enc = new lamejs.Mp3Encoder(1, rate, 128), out = [];
+  for(let i=0;i<pcm.length;i+=1152){
+    const d = enc.encodeBuffer(pcm.subarray(i, i + 1152));
+    if(d.length) out.push(new Uint8Array(d));
+  }
+  const fl = enc.flush();
+  if(fl.length) out.push(new Uint8Array(fl));
+  return new Blob(out, {type:"audio/mpeg"});
+}
+
+function buildFileName(t){
+  const w = t.replace(/[\u064B-\u065F\u0670]/g,"").replace(/[^\p{L}\p{M}\p{N} ]/gu," ").trim().split(/\s+/).filter(Boolean).slice(0,4).join("_") || "audio";
+  const d = new Date();
+  return "sawt_" + w + "_" + String(d.getHours()).padStart(2,"0") + String(d.getMinutes()).padStart(2,"0");
+}
+
+function downloadBlob(blob, name){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+
+/* ===== Narrative Background Music & Acoustic FX DSP ===== */
+function onePoleAlpha(cutoffHz, rate){
+  const dt = 1 / rate, rc = 1 / (2 * Math.PI * Math.max(1, cutoffHz));
+  return Math.max(0.0001, Math.min(0.9999, dt / (rc + dt)));
+}
+
+function applyEmotionFx(out, rate, emotionKey){
+  if(!emotionKey || emotionKey === "natural") return;
+  const twoPi = 2 * Math.PI;
+  if(emotionKey === "whisper"){
+    const hpA = onePoleAlpha(260, rate), airA = onePoleAlpha(2600, rate);
+    let hp=0, air=0;
+    for(let i=0;i<out.length;i++){
+      const x = out[i]; hp += hpA * (x - hp);
+      const t = x - hp; air += airA * (t - air);
+      out[i] = (t + (t - air) * 0.28) * 0.78;
+    }
+  } else if(emotionKey === "cry"){
+    const wA = onePoleAlpha(210, rate), sA = onePoleAlpha(3900, rate);
+    let w=0, s=0;
+    for(let i=0;i<out.length;i++){
+      const t = i / rate, q = 1 - 0.11 * (0.5 + 0.5 * Math.sin(twoPi * 5.4 * t + 0.4 * Math.sin(twoPi * 1.1 * t)));
+      const x = out[i]; w += wA * (x - w); s += sA * ((x + w * 0.18) - s);
+      out[i] = s * q * 0.90;
+    }
+  } else if(emotionKey === "sad"){
+    const wA = onePoleAlpha(200, rate), dA = onePoleAlpha(3400, rate);
+    let w=0, d=0;
+    for(let i=0;i<out.length;i++){
+      const x = out[i]; w += wA * (x - w); d += dA * ((x + w * 0.22) - d);
+      out[i] = d * 0.90;
+    }
+  } else if(emotionKey === "shout" || emotionKey === "angry"){
+    const hpA = onePoleAlpha(emotionKey === "shout" ? 165 : 140, rate), mA = onePoleAlpha(1950, rate);
+    const drv = emotionKey === "shout" ? 1.32 : 1.18;
+    let hp=0, m=0;
+    for(let i=0;i<out.length;i++){
+      const x = out[i]; hp += hpA * (x - hp);
+      const t = x - hp; m += mA * (t - m);
+      const e = t + (t - m) * 0.24;
+      out[i] = 0.70 * e * drv + 0.30 * Math.tanh(e * drv * 1.35);
+    }
+  } else if(emotionKey === "fear"){
+    const hpA = onePoleAlpha(220, rate);
+    let hp=0;
+    for(let i=0;i<out.length;i++){
+      const t = i / rate, tr = 1 - 0.085 * (0.5 + 0.5 * Math.sin(twoPi * 7.2 * t));
+      const x = out[i]; hp += hpA * (x - hp);
+      out[i] = (x - hp * 0.65) * tr * 0.94;
+    }
+  } else if(emotionKey === "dramatic"){
+    const wA = onePoleAlpha(180, rate);
+    let w=0;
+    for(let i=0;i<out.length;i++){
+      const x = out[i]; w += wA * (x - w);
+      const f = x + w * 0.24;
+      out[i] = 0.82 * f + 0.18 * Math.tanh(f * 1.3);
+    }
+  }
+}
+
+function applyVoiceEffect(samples, rate, effectId, emotionKey = null){
+  const out = new Float32Array(samples);
+  const rc = 1 / (2 * Math.PI * 25), dt = 1 / rate, alpha = rc / (rc + dt);
+  let pIn = 0, pOut = 0;
+  for(let i=0;i<out.length;i++){
+    const x = out[i], y = alpha * (pOut + x - pIn);
+    pIn = x; pOut = y; out[i] = y;
+  }
+  applyEmotionFx(out, rate, emotionKey);
+  if(effectId === "dry") return out;
+  if(effectId === "warm" || effectId === "soft_room" || effectId === "masjid_hall"){
+    const boost = effectId === "warm" ? 0.32 : 0.21;
+    const aLow = onePoleAlpha(220, rate);
+    let lp = 0;
+    for(let i=0;i<out.length;i++){
+      const x = out[i]; lp += aLow * (x - lp);
+      const w = x + lp * boost;
+      out[i] = (0.84 * w + 0.16 * Math.tanh(w * 1.45)) * 0.95;
+    }
+    if(effectId === "warm") return out;
+    const isHall = effectId === "masjid_hall";
+    const pre = Math.max(1, Math.round((isHall ? 24 : 8) / 1000 * rate));
+    const combs = isHall ? [61,79,97,113] : [31,43,57,71];
+    const fb = isHall ? 0.56 : 0.34, wetMix = isHall ? 0.32 : 0.20;
+    const dampA = onePoleAlpha(isHall ? 2700 : 3400, rate);
+    const wet = new Float32Array(out.length);
+    for(const ms of combs){
+      const dlen = Math.max(16, Math.round(ms / 1000 * rate));
+      const buf = new Float32Array(dlen);
+      let idx = 0, ds = 0;
+      for(let i=0;i<out.length;i++){
+        const inp = i >= pre ? out[i - pre] : 0;
+        const del = buf[idx];
+        ds += dampA * (del - ds);
+        buf[idx] = inp + ds * fb;
+        wet[i] += del * 0.25;
+        if(++idx >= dlen) idx = 0;
+      }
+    }
+    const apLen = Math.max(8, Math.round(0.011 * rate));
+    const apBuf = new Float32Array(apLen);
+    let apIdx = 0;
+    for(let i=0;i<wet.length;i++){
+      const bo = apBuf[apIdx], v = wet[i];
+      wet[i] = -0.48 * v + bo;
+      apBuf[apIdx] = v + 0.48 * bo;
+      if(++apIdx >= apLen) apIdx = 0;
+    }
+    const dryMix = 1 - wetMix * 0.35;
+    for(let i=0;i<out.length;i++) out[i] = out[i] * dryMix + wet[i] * wetMix;
+    return out;
+  }
+  if(effectId === "radio"){
+    const aHp = onePoleAlpha(180, rate), aLp = onePoleAlpha(3600, rate);
+    let hp = 0, lp = 0;
+    for(let i=0;i<out.length;i++){
+      const x = out[i]; hp += aHp * (x - hp);
+      lp += aLp * ((x - hp) - lp);
+      out[i] = Math.tanh(lp * 1.75) * 0.78;
+    }
+  }
+  return out;
+}
+
+function synthMusicBed(musicId, total, rate){
+  const out = new Float32Array(total);
+  const twoPi = 2 * Math.PI;
+  if(musicId === "calm_oud"){
+    const notes = [293.66,349.23,392.00,440.00,466.16,440.00,349.23,293.66];
+    const interval = Math.max(1, Math.round(rate * 2.35));
+    let p1=0,p2=0,p3=0,pl1=0,pl2=0,freq=notes[0],since=0,idx=0;
+    for(let i=0;i<total;i++){
+      const t = i / rate, swell = 0.72 + 0.28 * Math.sin(twoPi * 0.11 * t);
+      p1 += twoPi * 73.42 / rate; p2 += twoPi * 110 / rate; p3 += twoPi * 146.83 / rate;
+      const pad = (0.48*Math.sin(p1) + 0.30*Math.sin(p2) + 0.22*Math.sin(p3)) * swell * 0.42;
+      if(since >= interval){ since = 0; idx = (idx + 1) % notes.length; freq = notes[idx]; pl1 = pl2 = 0; }
+      const pt = since / rate;
+      pl1 += twoPi * freq / rate; pl2 += twoPi * freq * 2 / rate;
+      const pluck = (0.78*Math.sin(pl1) + 0.22*Math.sin(pl2)*Math.exp(-pt*3.8)) * Math.min(1, pt/0.022) * Math.exp(-pt*2.05) * 0.38;
+      out[i] = pad + pluck;
+      since++;
+    }
+  } else if(musicId === "soft_piano"){
+    const chords = [
+      [130.81,196.00,246.94,293.66,329.63],[110.00,164.81,246.94,261.63,329.63],
+      [174.61,220.00,261.63,329.63,392.00],[196.00,246.94,293.66,329.63,440.00]
+    ];
+    const cDur = Math.max(1, Math.round(rate * 4.0)), aDur = Math.max(1, Math.round(rate * 0.8));
+    const lpA = onePoleAlpha(1900, rate);
+    let pA=0,pB=0,a1=0,a2=0,lp=0;
+    for(let i=0;i<total;i++){
+      const ch = chords[Math.floor(i / cDur) % chords.length];
+      const posC = i % cDur, slot = Math.floor(posC / aDur) % ch.length, posA = posC % aDur;
+      const cT = posC / rate, pEnv = Math.min(1, cT/0.45) * Math.max(0.25, Math.min(1, (4.0-cT)/0.55));
+      pA += twoPi * ch[0] / rate; pB += twoPi * ch[1] / rate;
+      const pad = (0.55*Math.sin(pA) + 0.45*Math.sin(pB)) * pEnv * 0.28;
+      const nf = ch[slot] * 2, aT = posA / rate;
+      a1 += twoPi * nf / rate; a2 += twoPi * nf * 2 / rate;
+      const note = (0.82*Math.sin(a1) + 0.18*Math.sin(a2)*Math.exp(-aT*4.5)) * Math.min(1, aT/0.025) * Math.exp(-aT*2.4) * 0.34;
+      lp += lpA * ((pad + note) - lp);
+      out[i] = lp;
+    }
+  } else if(musicId === "nature_dawn"){
+    const chimes = [523.25,587.33,659.25,783.99,880.00], interval = Math.max(1, Math.round(rate * 3.1));
+    const lpA = onePoleAlpha(1150, rate);
+    let b0=0,b1=0,b2=0,seed=0x5A17C0DE>>>0,lp=0,cP=0,cIdx=0,since=rate;
+    for(let i=0;i<total;i++){
+      seed ^= seed << 13; seed >>>= 0; seed ^= seed >>> 17; seed ^= seed << 5; seed >>>= 0;
+      const white = ((seed & 0xFFFF) / 32768) - 1;
+      b0 = 0.99765*b0 + white*0.099046; b1 = 0.963*b1 + white*0.2965164; b2 = 0.57*b2 + white*1.0526913;
+      const pink = (b0 + b1 + b2 + white*0.1848) * 0.09;
+      lp += lpA * (pink - lp);
+      const t = i / rate, lfo = 0.58 + 0.42 * Math.sin(twoPi * 0.12 * t) * Math.sin(twoPi * 0.05 * t + 0.8);
+      if(since >= interval){ since = 0; cIdx = (cIdx + 2) % chimes.length; cP = 0; }
+      const ct = since / rate; cP += twoPi * chimes[cIdx] / rate;
+      const ch = Math.sin(cP) * Math.min(1, ct/0.035) * Math.exp(-ct*1.65) * 0.16;
+      out[i] = lp * lfo * 1.15 + ch;
+      since++;
+    }
+  } else if(musicId === "night_ambient"){
+    const cel = [659.25,493.88,440.00,739.99,587.33], interval = Math.max(1, Math.round(rate * 3.4));
+    let p1=0,p2=0,p3=0,cP=0,cIdx=0,since=Math.round(rate * 0.7);
+    for(let i=0;i<total;i++){
+      const t = i / rate, br = 0.74 + 0.26 * Math.sin(twoPi * 0.08 * t);
+      p1 += twoPi * 110 / rate; p2 += twoPi * 164.81 / rate; p3 += twoPi * 246.94 / rate;
+      const pad = (0.52*Math.sin(p1) + 0.30*Math.sin(p2) + 0.18*Math.sin(p3)) * br * 0.42;
+      if(since >= interval){ since = 0; cIdx = (cIdx + 1) % cel.length; cP = 0; }
+      const nt = since / rate; cP += twoPi * cel[cIdx] / rate;
+      const note = Math.sin(cP) * Math.min(1, nt/0.045) * Math.exp(-nt*1.55) * 0.20;
+      out[i] = pad + note;
+      since++;
+    }
+  }
+  return out;
+}
+
+function mixNarrativeAudio(rawPcm, rate, musicId, musicVol, effectId, emotionKey = null){
+  const hasMusic = musicId !== "none" && musicVol > 0.01;
+  const tailSec = hasMusic ? 1.6 : (effectId === "masjid_hall" ? 0.85 : effectId === "soft_room" ? 0.40 : 0);
+  const leadSamples = hasMusic ? Math.round(rate * 0.85) : 0;
+  const total = leadSamples + rawPcm.length + Math.round(rate * tailSec);
+  const padded = new Float32Array(total);
+  for(let i=0;i<rawPcm.length;i++) padded[leadSamples + i] = rawPcm[i] / 32768;
+
+  const mixed = applyVoiceEffect(padded, rate, effectId, emotionKey);
+  if(hasMusic){
+    const bed = synthMusicBed(musicId, total, rate);
+    const atkA = onePoleAlpha(22, rate), relA = onePoleAlpha(3.0, rate);
+    const fadeIn = Math.max(1, Math.round(rate * 0.85)), fadeOut = Math.max(1, Math.round(rate * 1.45));
+    let fol = 0;
+    for(let i=0;i<total;i++){
+      const mag = Math.abs(mixed[i]);
+      fol += (mag > fol ? atkA : relA) * (mag - fol);
+      const act = Math.max(0, Math.min(1, (fol - 0.015) / 0.11));
+      const duck = 1.0 - 0.45 * act;
+      let env = 1.0;
+      if(i < fadeIn) env *= i / fadeIn;
+      const rem = total - 1 - i;
+      if(rem < fadeOut) env *= Math.max(0, rem / fadeOut);
+      mixed[i] += bed[i] * musicVol * env * duck;
+    }
+  }
+
+  let peak = 0;
+  for(let i=0;i<total;i++){ const a = Math.abs(mixed[i]); if(a > peak) peak = a; }
+  const scale = peak > 0.96 ? 0.94 / peak : 1;
+  const outPcm = new Int16Array(total);
+  for(let i=0;i<total;i++){
+    let x = mixed[i] * scale;
+    if(Math.abs(x) > 0.90) x = Math.tanh(x) * 0.95;
+    outPcm[i] = Math.round(Math.max(-1, Math.min(1, x)) * 32767);
+  }
+  return outPcm;
+}
+
+function resamplePcm(pcm, fromRate, toRate){
+  if(!pcm.length || fromRate <= 0 || toRate <= 0 || fromRate === toRate) return pcm;
+  const outLen = Math.max(1, Math.round(pcm.length * toRate / fromRate));
+  const out = new Int16Array(outLen);
+  const ratio = (pcm.length - 1) / Math.max(1, outLen - 1);
+  for(let i=0;i<outLen;i++){
+    const src = i * ratio, lo = Math.floor(src), hi = Math.min(pcm.length - 1, lo + 1), f = src - lo;
+    out[i] = Math.round(pcm[lo] * (1 - f) + pcm[hi] * f);
+  }
+  return out;
+}
+
+function normalizePcm(pcm, targetRms = 0.16){
+  if(!pcm.length) return pcm;
+  let sumSq = 0, peak = 0;
+  for(let i=0;i<pcm.length;i++){
+    const v = pcm[i] / 32768;
+    sumSq += v * v;
+    const a = Math.abs(v); if(a > peak) peak = a;
+  }
+  if(peak < 0.004) return pcm;
+  const rms = Math.sqrt(sumSq / pcm.length);
+  const rmsGain = rms > 0.005 ? Math.max(0.5, Math.min(2.6, targetRms / rms)) : 1.0;
+  const gain = Math.min(rmsGain, 0.88 / peak);
+  const out = new Int16Array(pcm.length);
+  for(let i=0;i<pcm.length;i++){
+    let x = (pcm[i] / 32768) * gain;
+    if(Math.abs(x) > 0.88) x = Math.tanh(x) * 0.94;
+    out[i] = Math.round(Math.max(-1, Math.min(1, x)) * 32767);
+  }
+  return out;
+}
+
+function mixNarrativeSegments(rawSegments, baseMusicVol){
+  if(!rawSegments.length) return new Int16Array(0);
+  const rate = rawSegments[0].rate;
+  const segments = rawSegments.map(s => s.rate === rate ? s : {...s, pcm: resamplePcm(s.pcm, s.rate, rate), rate});
+  if(segments.length === 1){
+    const s = segments[0], vol = Math.max(0, Math.min(0.40, baseMusicVol * (s.musicVolMult ?? 1)));
+    const m = mixNarrativeAudio(s.pcm, s.rate, s.musicId, vol, s.effectId, s.emotionKey);
+    if(!s.leadPauseMs) return m;
+    const lead = new Int16Array(Math.round(s.rate * s.leadPauseMs / 1000));
+    const res = new Int16Array(lead.length + m.length);
+    res.set(m, lead.length);
+    return res;
+  }
+  const hasAnyMusic = segments.some(s => s.musicId !== "none" && baseMusicVol * (s.musicVolMult ?? 1) > 0.01);
+  let cursor = hasAnyMusic ? Math.round(rate * 0.85) : 0;
+  const tailSec = hasAnyMusic ? 1.6 : (segments[segments.length-1].effectId === "masjid_hall" ? 0.85 : segments[segments.length-1].effectId === "soft_room" ? 0.40 : 0.25);
+  const proc = [];
+  segments.forEach((s, idx) => {
+    const pauseSec = idx === 0 ? s.leadPauseMs / 1000 : Math.max(0.32, s.leadPauseMs / 1000);
+    cursor += Math.round(rate * pauseSec);
+    const tail = s.effectId === "masjid_hall" ? 0.80 : s.effectId === "soft_room" ? 0.35 : 0;
+    const dry = new Float32Array(s.pcm.length + Math.round(rate * tail));
+    for(let i=0;i<s.pcm.length;i++) dry[i] = s.pcm[i] / 32768;
+    const eff = applyVoiceEffect(dry, rate, s.effectId, s.emotionKey);
+    const start = cursor;
+    cursor += s.pcm.length;
+    const mVol = s.musicId === "none" ? 0 : Math.max(0, Math.min(0.40, baseMusicVol * (s.musicVolMult ?? 1)));
+    proc.push({eff, start, musicId:s.musicId, mVol});
+  });
+  const total = Math.max(1, cursor + Math.round(rate * tailSec));
+  const master = new Float32Array(total);
+  for(const p of proc){
+    const len = Math.min(p.eff.length, total - p.start);
+    for(let i=0;i<len;i++) master[p.start + i] += p.eff[i];
+  }
+  if(hasAnyMusic){
+    const ids = [...new Set(proc.map(p=>p.musicId).filter(id=>id!=="none"))];
+    const beds = Object.fromEntries(ids.map(id => [id, synthMusicBed(id, total, rate)]));
+    const atkA = onePoleAlpha(22, rate), relA = onePoleAlpha(3.0, rate);
+    const duck = new Float32Array(total);
+    let fol = 0;
+    for(let i=0;i<total;i++){
+      const mag = Math.abs(master[i]);
+      fol += (mag > fol ? atkA : relA) * (mag - fol);
+      duck[i] = 1 - 0.45 * Math.max(0, Math.min(1, (fol - 0.015) / 0.11));
+    }
+    const fIn = Math.max(1, Math.round(rate * 0.85)), fOut = Math.max(1, Math.round(rate * 1.45)), smA = onePoleAlpha(1.8, rate);
+    for(const id of ids){
+      const bed = beds[id], curve = new Float32Array(total);
+      proc.forEach((p, idx) => {
+        if(p.musicId !== id || p.mVol <= 0) return;
+        const r0 = idx === 0 ? 0 : p.start, r1 = idx === proc.length - 1 ? total : proc[idx+1].start;
+        for(let i=r0;i<Math.min(total,r1);i++) curve[i] = p.mVol;
+      });
+      let sm = proc[0].musicId === id ? proc[0].mVol : 0;
+      for(let i=0;i<total;i++){
+        sm += smA * (curve[i] - sm);
+        let env = 1;
+        if(i < fIn) env *= i / fIn;
+        if(total - 1 - i < fOut) env *= Math.max(0, (total - 1 - i) / fOut);
+        master[i] += bed[i] * sm * env * duck[i];
+      }
+    }
+  }
+  let peak = 0;
+  for(let i=0;i<total;i++){ const a = Math.abs(master[i]); if(a > peak) peak = a; }
+  const scale = peak > 0.96 ? 0.94 / peak : 1;
+  const out = new Int16Array(total);
+  for(let i=0;i<total;i++){
+    let x = master[i] * scale;
+    if(Math.abs(x) > 0.90) x = Math.tanh(x) * 0.95;
+    out[i] = Math.round(Math.max(-1, Math.min(1, x)) * 32767);
+  }
+  return out;
+}
+
+function stopMusicPreview(){
+  if(previewAudio){ previewAudio.pause(); previewAudio = null; }
+  if(previewUrl){ URL.revokeObjectURL(previewUrl); previewUrl = null; }
+  $("previewMusicBtn").textContent = "▶";
+}
+
+function toggleMusicPreview(){
+  if(previewAudio){ stopMusicPreview(); return; }
+  if(S.music === "none") return;
+  const rate = 24000, total = rate * 7;
+  const bed = synthMusicBed(S.music, total, rate);
+  const gain = Math.max(0.20, Math.min(0.75, S.musicVol * 2.2));
+  const fIn = Math.round(rate * 0.45), fOut = Math.round(rate * 0.85);
+  const pcm = new Int16Array(total);
+  for(let i=0;i<total;i++){
+    let env = 1;
+    if(i < fIn) env *= i / fIn;
+    if(total - 1 - i < fOut) env *= Math.max(0, (total - 1 - i) / fOut);
+    pcm[i] = Math.round(Math.max(-1, Math.min(1, bed[i] * gain * env)) * 32767);
+  }
+  previewUrl = URL.createObjectURL(encodeWavBlob(pcm, rate));
+  previewAudio = new Audio(previewUrl);
+  $("previewMusicBtn").textContent = "■";
+  previewAudio.onended = stopMusicPreview;
+  previewAudio.play().catch(stopMusicPreview);
+}
+
+function buildPrompt(modelId, dir, text){
+  if(!dir || /gemini-(3\.[89]|[4-9])/i.test(modelId)) return text;
+  return "Synthesize speech for the performance defined below. The director's notes are direction only for how to pronounce, feel, and deliver the voice. Do NOT speak them or any bracketed instructions aloud. Speak ONLY the lines under #### TRANSCRIPT, word for word, in the language they are written in, and say nothing else.\n\n### DIRECTOR'S NOTES\n" + dir + ".\n\n#### TRANSCRIPT\n" + text;
+}
+
+function synthLiveAudioWs(modelId, text, voiceName, styleDir, langCode, signal, emotionKey = null){
+  return new Promise((resolve, reject) => {
+    if(signal?.aborted){ reject(new DOMException("Cancelled","AbortError")); return; }
+    const hasExp = !!emotionKey || /VOCAL EMOTION|CHARACTER VOICE|DELIVERY, PRONUNCIATION & FEELING STYLE/.test(styleDir || "");
+    const langGuide = langCode === "ar-XA"
+      ? "Recite in clear Classical Arabic with accurate harakat."
+      : langCode === "ml-IN"
+      ? (hasExp ? "Narrate in natural Malayalam with clear pronunciation." : "Narrate in calm, warm, natural Malayalam with clear pronunciation.")
+      : langCode === "en-US"
+      ? "Narrate in clear, natural English."
+      : "Preserve each phrase's exact written language naturally.";
+    const modeLine = hasExp
+      ? "You are a non-conversational verbatim expressive voice performer. Perform ONLY the exact user text once with vivid, unmistakable vocal emotion, pronunciation, and style matching the delivery style below (such as a genuinely quiet breathy whisper, trembling tearful weeping, loud projecting shouting, or deep sorrowful sadness). Never speak the delivery style instructions or any bracketed directions aloud."
+      : "You are a non-conversational verbatim text-to-speech reader. Speak ONLY the exact user text once cleanly in a steady voice.";
+    const sysText = modeLine + " Never greet, explain, chant endlessly, or stretch vowels, and stop immediately after the last word. " + langGuide + (styleDir ? " Delivery style: " + styleDir + "." : "");
+
+    const wsUrl = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=" + encodeURIComponent(S.key);
+    const ws = new WebSocket(wsUrl);
+    const chunks = [];
+    let settled = false;
+    const onAbort = () => {
+      if(settled) return;
+      settled = true; clearTimeout(timer);
+      try{ws.close();}catch(_){}
+      reject(new DOMException("Cancelled","AbortError"));
+    };
+    signal?.addEventListener("abort", onAbort, {once:true});
+    const timer = setTimeout(() => {
+      if(!settled){ settled = true; signal?.removeEventListener("abort", onAbort); try{ws.close();}catch(_){} reject(new Error("Live audio timed out.")); }
+    }, 55000);
+
+    const finishErr = msg => {
+      if(settled) return;
+      settled = true; clearTimeout(timer); signal?.removeEventListener("abort", onAbort);
+      try{ws.close();}catch(_){}
+      reject(new Error(msg));
+    };
+
+    ws.onopen = () => {
+      ws.send(JSON.stringify({
+        setup: {
+          model: "models/" + modelId,
+          generationConfig: {
+            responseModalities: ["AUDIO"],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
+          },
+          systemInstruction: { parts: [{ text: sysText }] }
+        }
+      }));
+    };
+
+    ws.onmessage = async ev => {
+      try{
+        const rawText = ev.data instanceof Blob ? await ev.data.text() : ev.data;
+        const msg = JSON.parse(rawText);
+        if(msg.error){ finishErr(msg.error.message || "Live engine error"); return; }
+        if(msg.setupComplete){
+          ws.send(JSON.stringify({
+            clientContent: {
+              turns: [{ role: "user", parts: [{ text: "Read aloud verbatim:\n" + text }] }],
+              turnComplete: true
+            }
+          }));
+          return;
+        }
+        const sc = msg.serverContent;
+        if(sc?.modelTurn?.parts){
+          for(const p of sc.modelTurn.parts){
+            if(p.inlineData?.data){
+              chunks.push(extractPcm16(b64ToBytes(p.inlineData.data), p.inlineData.mimeType || "audio/pcm;rate=24000"));
+            }
+          }
+        }
+        if(sc?.turnComplete || sc?.generationComplete){
+          if(settled) return;
+          settled = true; clearTimeout(timer); signal?.removeEventListener("abort", onAbort);
+          try{ws.close();}catch(_){}
+          if(!chunks.length){ reject(new Error("Gemini Live returned no audio.")); return; }
+          const totalLen = chunks.reduce((a,c) => a + c.pcm.length, 0);
+          const merged = new Int16Array(totalLen);
+          let off = 0;
+          chunks.forEach(c => { merged.set(c.pcm, off); off += c.pcm.length; });
+          const durSec = totalLen / (chunks[0].rate || 24000);
+          const expMax = Math.max(14, text.replace(/\s+/g,"").length * 0.36);
+          if(durSec > expMax * 1.8){ reject(new Error("Live audio stalled on extended tone; switching engine.")); return; }
+          resolve({pcm: merged, rate: chunks[0].rate || 24000});
+        }
+      }catch(e){ finishErr(e.message || "Failed reading Live audio stream."); }
+    };
+    ws.onerror = () => finishErr("WebSocket failed for " + modelId);
+    ws.onclose = ev => { if(!settled) finishErr(ev.reason || ("Live stream closed (" + ev.code + ")")); };
+  });
+}
+
+async function synthChunkWithModel(modelId, ch, voiceName, styleDir, langCode, signal, emotionKey = null){
+  if(/live|native-audio/i.test(modelId)){
+    return synthLiveAudioWs(modelId, ch, voiceName, styleDir, langCode, signal, emotionKey);
+  }
+  const speechConfig = langCode
+    ? {languageCode: langCode, voiceConfig: {prebuiltVoiceConfig: {voiceName}}}
+    : {voiceConfig: {prebuiltVoiceConfig: {voiceName}}};
+  const part = (styleDir && /gemini-(3\.[89]|[4-9])/i.test(modelId))
+    ? {text: ch, speechMetadata: {style: styleDir}}
+    : {text: buildPrompt(modelId, styleDir, ch)};
+
+  let j;
+  try{
+    j = await callGemini("models/" + modelId + ":generateContent", {
+      contents: [{parts: [part]}],
+      generationConfig: {responseModalities: ["AUDIO"], speechConfig}
+    }, signal);
+  }catch(e){
+    if(e.name === "AbortError") throw e;
+    if(/speech.?metadata|unknown name/i.test(e.message)){
+      j = await callGemini("models/" + modelId + ":generateContent", {
+        contents: [{parts: [{text: buildPrompt(modelId, styleDir, ch)}]}],
+        generationConfig: {responseModalities: ["AUDIO"], speechConfig}
+      }, signal);
+    } else throw e;
+  }
+  const audioPart = (j.candidates?.[0]?.content?.parts || []).find(p => p.inlineData);
+  if(!audioPart) throw new Error("Gemini returned no audio.");
+  return extractPcm16(b64ToBytes(audioPart.inlineData.data), audioPart.inlineData.mimeType);
+}
+
+async function generate(){
+  if(needKey()) return;
+  const t = $("txt").value.trim();
+  if(!t){ setBanner($("st"), "Type some text first.", "err"); return; }
+  const plan = parseNarrationPlan(t);
+  const activeSegs = plan.segments.filter(s => s.spokenText.trim());
+  if(!activeSegs.length){ setBanner($("st"), "Add spoken text alongside your bracket cues.", "err"); return; }
+
+  activeAbort?.abort();
+  activeAbort = new AbortController();
+  const signal = activeAbort.signal;
+  const b = $("gen"), cb = $("cancelGen");
+  b.disabled = true; cb.style.display = "inline-flex";
+  const vObj = activeVoiceObj();
+  const segJobs = activeSegs.map(s => ({seg:s, chunks:splitChunks(s.spokenText)}));
+  const totalParts = segJobs.reduce((a,j) => a + j.chunks.length, 0);
+  const engineQueue = S.ttsm === "auto"
+    ? [...TTS_DEFAULT]
+    : [...new Set([S.ttsm, ...TTS_DEFAULT])];
+  const failedEngines = new Set();
+  const engineCounts = {};
+  let switchedCount = 0;
+  let doneParts = 0, rate = 24000;
+  const segPcms = [];
+
+  try{
+    for(const job of segJobs){
+      const chunkPcms = [];
+      const cueHint = job.seg.appliedCues.slice(0,2).join(", ");
+      const segPrebuilt = job.seg.voiceNameOverride || vObj.prebuilt;
+      for(const ch of job.chunks){
+        if(signal.aborted) throw new DOMException("Cancelled","AbortError");
+        const langCode = resolveTtsLangCode(S.language, S.style, ch);
+        const now = Date.now();
+        const available = engineQueue.filter(m => !failedEngines.has(m) && (engineCooldownUntil[m] || 0) <= now);
+        const fallbackCool = engineQueue.filter(m => !failedEngines.has(m));
+        const tryList = available.length ? available : (fallbackCool.length ? fallbackCool : engineQueue);
+        let res = null, lastErr = null;
+        for(let ai = 0; ai < tryList.length; ai++){
+          const modelId = tryList[ai];
+          const autoTag = (ai === 0 && S.ttsm === "auto") ? " (Auto: " + modelId + ")" : "";
+          setBanner($("st"), (ai === 0 ? "Generating part " : "Switching to " + modelId + " for part ") + (doneParts+1) + " of " + totalParts + autoTag + (cueHint ? " (" + cueHint + ")" : "") + "…", "work");
+          $("prog").style.width = ((doneParts / totalParts) * 90) + "%";
+          try{
+            res = await synthChunkWithModel(modelId, ch, segPrebuilt, job.seg.voiceDirection, langCode, signal, job.seg.emotionKey);
+            engineCounts[modelId] = (engineCounts[modelId] || 0) + 1;
+            if(ai > 0) switchedCount++;
+            break;
+          }catch(e){
+            if(e.name === "AbortError" || signal.aborted) throw e;
+            lastErr = e;
+            if(/API key is not valid/i.test(e.message)) throw e;
+            if(/429|limit|quota/i.test(e.message)){
+              failedEngines.add(modelId);
+              engineCooldownUntil[modelId] = Date.now() + 60000;
+            } else if(/not found|404/i.test(e.message)){
+              failedEngines.add(modelId);
+            }
+          }
+        }
+        if(!res) throw (lastErr || new Error("All free voice engines failed for part " + (doneParts+1) + "."));
+        rate = res.rate; chunkPcms.push(normalizePcm(res.pcm, job.seg.targetRms || 0.16));
+        doneParts++;
+      }
+      const gap = Math.round(rate * 0.35);
+      const len = chunkPcms.reduce((a,p,idx) => a + p.length + (idx < chunkPcms.length - 1 ? gap : 0), 0);
+      const mergedSeg = new Int16Array(len);
+      let off = 0;
+      chunkPcms.forEach((p, idx) => { mergedSeg.set(p, off); off += p.length + (idx < chunkPcms.length - 1 ? gap : 0); });
+      segPcms.push({pcm:mergedSeg, rate, leadPauseMs:job.seg.leadPauseMs, effectId:job.seg.effectId, musicId:job.seg.musicId, musicVolMult:job.seg.musicVolMult, emotionKey:job.seg.emotionKey});
+    }
+
+    const rawGap = segPcms.length > 1 ? Math.round(rate * 0.28) : 0;
+    const rawLen = segPcms.reduce((a,s,idx) => a + Math.round(rate * s.leadPauseMs / 1000) + s.pcm.length + (idx < segPcms.length - 1 ? rawGap : 0), 0);
+    const rawAll = new Int16Array(rawLen);
+    let rOff = 0;
+    segPcms.forEach((s, idx) => { rOff += Math.round(rate * s.leadPauseMs / 1000); rawAll.set(s.pcm, rOff); rOff += s.pcm.length + (idx < segPcms.length - 1 ? rawGap : 0); });
+
+    $("prog").style.width = "96%";
+    if(plan.environmentAdapted || S.music !== "none" || S.effect !== "dry" || segPcms.some(s => !!s.emotionKey)){
+      setBanner($("st"), plan.environmentAdapted ? "Shaping emotion & mixing narrative audio…" : "Mixing narrative music & audio effects…", "work");
+    }
+    const finalPcm = mixNarrativeSegments(segPcms, S.musicVol);
+    $("prog").style.width = "100%";
+    const primaryEng = Object.entries(engineCounts).sort((a,b)=>b[1]-a[1])[0]?.[0] || S.ttsm;
+    const emoSummary = [...new Set(activeSegs.map(s => EMOTIONS[s.emotionKey]?.short).filter(Boolean))].slice(0,2).join("+");
+    addClipCard(rawAll, finalPcm, rate, plan.cleanedFullText || t, vObj.display, STYLE_SHORT[S.style] || "Audio", plan.primaryMusicId, plan.primaryEffectId, plan.detectedCues.length > 0, emoSummary);
+    const cueNote = plan.detectedCues.length ? " (adapted " + plan.detectedCues.length + " cues)" : "";
+    const swNote = switchedCount ? " · auto-switched x" + switchedCount : "";
+    setBanner($("st"), "Done: " + (finalPcm.length / rate).toFixed(1) + "s ready" + cueNote + " via " + primaryEng + swNote + ". Play, remix FX, or download MP3/WAV.", "ok");
+  }catch(e){
+    if(e.name === "AbortError"){
+      setBanner($("st"), "Generation cancelled.", "work");
+    } else {
+      setBanner($("st"), e.message, "err");
+    }
+  }finally{
+    activeAbort = null;
+    b.disabled = false; cb.style.display = "none";
+    setTimeout(() => { $("prog").style.width = "0"; }, 1200);
+  }
+}
+
+function makeClipSubtitle(voice, styleLabel, musicId, effectId, durSec, hasCues, emoSummary){
+  const parts = [voice, hasCues ? styleLabel + " · Cues" : styleLabel];
+  if(emoSummary) parts.push(emoSummary);
+  if(musicId !== "none") parts.push(MUSIC_SHORT[musicId]);
+  if(effectId !== "dry") parts.push(EFFECT_SHORT[effectId]);
+  parts.push(durSec + "s");
+  return parts.join(" · ");
+}
+
+function addClipCard(rawPcm, initialPcm, rate, text, voiceName, styleLabel, clipMusicId, clipEffectId, hasCues, emoSummary = ""){
+  const baseName = buildFileName(text);
+  const rec = {rawPcm, currentPcm: initialPcm, rate, baseName, voiceName, styleLabel, hasCues, emoSummary, blobUrl: null};
+  clipRecords.push(rec);
+
+  const box = document.createElement("div"); box.className = "clip";
+  const head = document.createElement("div"); head.className = "clip-head";
+  const meta = document.createElement("div");
+  const title = document.createElement("div"); title.className = "clip-title";
+  title.textContent = makeClipSubtitle(voiceName, styleLabel, clipMusicId ?? S.music, clipEffectId ?? S.effect, (initialPcm.length / rate).toFixed(1), hasCues, emoSummary);
+  const sub = document.createElement("div"); sub.className = "clip-sub"; sub.textContent = baseName;
+  meta.append(title, sub);
+
+  const del = document.createElement("button"); del.textContent = "✕"; del.title = "Remove clip";
+  del.onclick = () => { if(rec.blobUrl) URL.revokeObjectURL(rec.blobUrl); box.remove(); };
+  head.append(meta, del);
+
+  const au = document.createElement("audio"); au.controls = true;
+  rec.blobUrl = URL.createObjectURL(encodeWavBlob(initialPcm, rate));
+  au.src = rec.blobUrl;
+
+  const row = document.createElement("div"); row.className = "row"; row.style.marginTop = "8px";
+  const bMp3 = document.createElement("button"); bMp3.className = "pri"; bMp3.textContent = "Save MP3";
+  bMp3.onclick = () => {
+    bMp3.disabled = true; bMp3.textContent = "Encoding…";
+    setTimeout(() => {
+      try{
+        downloadBlob(encodeMp3Blob(rec.currentPcm, rec.rate), rec.baseName + ".mp3");
+        setBanner($("st"), "MP3 saved: " + rec.baseName + ".mp3", "ok");
+      }catch(e){ setBanner($("st"), e.message, "err"); }
+      bMp3.disabled = false; bMp3.textContent = "Save MP3";
+    }, 20);
+  };
+
+  const bWav = document.createElement("button"); bWav.textContent = "Save WAV";
+  bWav.onclick = () => {
+    downloadBlob(encodeWavBlob(rec.currentPcm, rec.rate), rec.baseName + ".wav");
+    setBanner($("st"), "WAV saved: " + rec.baseName + ".wav", "ok");
+  };
+
+  const bFx = document.createElement("button"); bFx.className = "tonal"; bFx.textContent = "Apply FX";
+  bFx.onclick = () => {
+    au.pause();
+    rec.currentPcm = mixNarrativeAudio(rec.rawPcm, rec.rate, S.music, S.musicVol, S.effect);
+    if(rec.blobUrl) URL.revokeObjectURL(rec.blobUrl);
+    rec.blobUrl = URL.createObjectURL(encodeWavBlob(rec.currentPcm, rec.rate));
+    au.src = rec.blobUrl;
+    title.textContent = makeClipSubtitle(rec.voiceName, rec.styleLabel, S.music, S.effect, (rec.currentPcm.length / rec.rate).toFixed(1), rec.hasCues, rec.emoSummary);
+    setBanner($("st"), "Updated clip with current music & audio effects.", "ok");
+  };
+
+  const speeds = [1, 1.25, 1.5, 0.75];
+  let spIdx = 0;
+  const bSpd = document.createElement("button"); bSpd.textContent = "1x"; bSpd.title = "Change playback speed";
+  bSpd.onclick = () => {
+    spIdx = (spIdx + 1) % speeds.length;
+    au.playbackRate = speeds[spIdx];
+    bSpd.textContent = speeds[spIdx] + "x";
+  };
+
+  row.append(bMp3, bWav, bFx, bSpd);
+  box.append(head, au, row);
+  $("clips").prepend(box);
+}
+
+/* Clipboard tools */
+$("cbPaste").onclick = async () => {
+  try{
+    const clip = await navigator.clipboard.readText();
+    if(!clip){ showCbStatus("Clipboard is empty"); return; }
+    const ta = $("txt");
+    const prev = ta.value;
+    pushUndo(prev, ta.selectionStart, ta.selectionEnd);
+    const s = ta.selectionStart, e = ta.selectionEnd;
+    ta.value = prev.slice(0, s) + clip + prev.slice(e);
+    ta.selectionStart = ta.selectionEnd = s + clip.length;
+    handleTextMutation(prev, ta.value);
+    showCbStatus("Pasted from clipboard");
+  }catch(_){ showCbStatus("Use Ctrl+V / long-press Paste if browser blocks clipboard read"); }
+};
+$("cbCopy").onclick = async () => {
+  const ta = $("txt"), val = ta.value; if(!val) return;
+  const hasSel = ta.selectionStart !== ta.selectionEnd;
+  const part = hasSel ? val.slice(ta.selectionStart, ta.selectionEnd) : val;
+  try{ await navigator.clipboard.writeText(part); showCbStatus(hasSel ? "Copied selection" : "Copied all text"); }
+  catch(_){ showCbStatus("Copy blocked by browser"); }
+};
+$("cbCut").onclick = async () => {
+  const ta = $("txt"), val = ta.value; if(!val) return;
+  const hasSel = ta.selectionStart !== ta.selectionEnd;
+  const s = hasSel ? ta.selectionStart : 0, e = hasSel ? ta.selectionEnd : val.length;
+  try{ await navigator.clipboard.writeText(val.slice(s, e)); }catch(_){}
+  pushUndo(val, ta.selectionStart, ta.selectionEnd);
+  ta.value = val.slice(0, s) + val.slice(e);
+  ta.selectionStart = ta.selectionEnd = s;
+  S.text = ta.value; save(); updateEditorStats();
+  showCbStatus(hasSel ? "Cut selection" : "Cut all text");
+};
+$("cbSel").onclick = () => {
+  const ta = $("txt"); if(!ta.value) return;
+  ta.setSelectionRange(0, ta.value.length);
+  updateEditorStats(); showCbStatus("All text selected");
+};
+$("cbUndo").onclick = () => {
+  if(!undoStack.length) return;
+  const prev = undoStack.pop(), ta = $("txt");
+  ta.value = prev.text;
+  ta.setSelectionRange(prev.selStart, prev.selEnd);
+  S.text = ta.value; save(); updateEditorStats();
+  showCbStatus("Undid last change");
+};
+
+/* Offline device TTS */
+let dv = [];
+function loadDV(){
+  if(!("speechSynthesis" in window)){ $("dvoice").innerHTML = "<option>Not supported in this browser</option>"; return; }
+  dv = speechSynthesis.getVoices().filter(v => /^(ar|en|ml)/i.test(v.lang));
+  $("dvoice").innerHTML = dv.length
+    ? dv.map((v,i) => "<option value="+i+">"+esc(v.name + " (" + v.lang + ")")+"</option>").join("")
+    : "<option>No Arabic, English, or Malayalam browser voices found</option>";
+}
+let dvTimer = null;
+function dplay(){
+  const raw = $("txt").value.trim(); if(!raw || !("speechSynthesis" in window)) return;
+  const plan = parseNarrationPlan(raw);
+  const segs = plan.segments.filter(s => s.spokenText.trim());
+  if(!segs.length) return;
+  speechSynthesis.cancel(); clearTimeout(dvTimer);
+  const v = dv[+$("dvoice").value];
+  let idx = 0;
+  const speakNext = () => {
+    if(idx >= segs.length) return;
+    const seg = segs[idx++];
+    const go = () => {
+      const u = new SpeechSynthesisUtterance(seg.spokenText);
+      if(v){ u.voice = v; u.lang = v.lang; }
+      else if(/[\u0D00-\u0D7F]/.test(seg.spokenText)) u.lang = "ml-IN";
+      else if(/[\u0600-\u06FF]/.test(seg.spokenText)) u.lang = "ar-SA";
+      else u.lang = "en-US";
+      u.rate = Math.max(0.55, Math.min(1.6, seg.offlineRate || 1));
+      u.pitch = Math.max(0.75, Math.min(1.35, seg.offlinePitch || 1));
+      u.volume = Math.max(0.25, Math.min(1.0, seg.offlineVol ?? 1));
+      u.onend = speakNext;
+      speechSynthesis.speak(u);
+    };
+    if(seg.leadPauseMs > 0) dvTimer = setTimeout(go, seg.leadPauseMs);
+    else go();
+  };
+  speakNext();
+}
+
+/* Init */
+fillSel($("ttsm"), ["auto", ...TTS_DEFAULT], S.ttsm);
+fillSel($("txtm"), TXT_DEFAULT, S.txtm);
+$("key").value = S.key;
+$("txt").value = S.text;
+$("style").value = S.style;
+$("charTone").value = S.charTone;
+$("keepNarratorBtn").setAttribute("aria-pressed", String(!!S.keepNarrator));
+$("keepNarratorBtn").classList.toggle("hi", !!S.keepNarrator);
+$("keepNarratorBtn").textContent = S.keepNarrator ? "Continue narrator voice ✓" : "Continue narrator voice";
+$("emotion").value = S.emotion;
+$("pace").value = S.pace;
+$("music").value = S.music;
+$("musicVol").value = S.musicVol;
+$("effect").value = S.effect;
+$("calmFilterBtn").setAttribute("aria-pressed", String(!!S.calmOnly));
+$("calmFilterBtn").classList.toggle("hi", !!S.calmOnly);
+for(const b of $("langBar").querySelectorAll("[data-lang]")){
+  b.setAttribute("aria-pressed", String(b.dataset.lang === S.language));
+}
+setVoiceCategory(S.voiceCat);
+syncMusicUi();
+updateEditorStats();
+
+$("langBar").onclick = e => {
+  const lang = e.target.dataset.lang;
+  if(lang) setLanguage(lang);
+};
+$("genderBar").onclick = e => {
+  const g = e.target.dataset.gender;
+  if(!g) return;
+  S.gender = g;
+  const catVoices = voicesForCategory(S.voiceCat, S.language).filter(v => v.gender === g);
+  const defId = defaultVoiceForCategory(S.voiceCat, S.language, g);
+  const match = catVoices.find(v => v.id === defId) || catVoices[0] || VOICES.find(v => v.gender === g);
+  if(match) S.voice = match.id;
+  fillVoices(); save();
+};
+$("voiceCats").onclick = e => {
+  const cat = e.target.dataset.cat;
+  if(cat) setVoiceCategory(cat);
+};
+$("calmFilterBtn").onclick = () => {
+  S.calmOnly = !S.calmOnly;
+  $("calmFilterBtn").setAttribute("aria-pressed", String(S.calmOnly));
+  $("calmFilterBtn").classList.toggle("hi", S.calmOnly);
+  fillVoices(); save();
+};
+$("voice").onchange = e => {
+  S.voice = e.target.value;
+  const vInfo = activeVoiceObj();
+  S.gender = vInfo.gender;
+  if(S.voice.startsWith("ml_") && S.language !== "ml"){
+    userLockedLanguage = true;
+    syncLanguageAndVoice("ml", true);
+    return;
+  }
+  fillVoices();
+  save();
+};
+$("style").onchange = e => {
+  S.style = e.target.value;
+  if(S.style !== "plain") userLockedLanguage = true;
+  if(["dua","dhikr","msa"].includes(S.style)) syncLanguageAndVoice("ar", true);
+  else if(S.style === "en") syncLanguageAndVoice("en", true);
+  else if(S.style === "ml") syncLanguageAndVoice("ml", true);
+  else { save(); updateCueBanner(); }
+};
+$("charTone").onchange = e => { S.charTone = e.target.value; save(); updateCueBanner(); };
+$("keepNarratorBtn").onclick = () => {
+  S.keepNarrator = !S.keepNarrator;
+  $("keepNarratorBtn").setAttribute("aria-pressed", String(!!S.keepNarrator));
+  $("keepNarratorBtn").classList.toggle("hi", !!S.keepNarrator);
+  $("keepNarratorBtn").textContent = S.keepNarrator ? "Continue narrator voice ✓" : "Continue narrator voice";
+  save(); updateCueBanner();
+};
+$("emotion").onchange = e => { S.emotion = e.target.value; save(); updateCueBanner(); };
+$("pace").onchange = e => { userLockedPace = true; S.pace = e.target.value; save(); updateEditorStats(); };
+$("music").onchange = e => { stopMusicPreview(); S.music = e.target.value; syncMusicUi(); save(); updateCueBanner(); };
+$("musicVol").oninput = e => { S.musicVol = parseFloat(e.target.value); syncMusicUi(); save(); };
+$("effect").onchange = e => { S.effect = e.target.value; save(); updateCueBanner(); };
+$("ttsm").onchange = e => { S.ttsm = e.target.value; save(); updateHeaderStatus(); };
+$("txtm").onchange = e => { S.txtm = e.target.value; save(); };
+$("key").onchange = e => { S.key = e.target.value.trim(); save(); };
+
+$("adaptCuesBtn").onclick = () => { S.adaptCues = !S.adaptCues; save(); updateCueBanner(); };
+document.addEventListener("pointerdown", e => {
+  const t = e.target;
+  if(t && t.id !== "txt" && t.id !== "key" && document.activeElement === $("txt")){
+    $("txt").blur();
+  }
+}, true);
+for(const b of $("cueBar").querySelectorAll("[data-cue]")){
+  b.onclick = () => {
+    const tag = b.dataset.cue, ta = $("txt"), val = ta.value;
+    pushUndo(val, ta.selectionStart, ta.selectionEnd);
+    const s = ta.selectionStart, e = ta.selectionEnd;
+    const pre = s > 0 && !/\s/.test(val[s-1]) ? " " : "";
+    const suf = e < val.length && !/\s/.test(val[e]) ? " " : " ";
+    const ins = pre + tag + suf;
+    ta.value = val.slice(0, s) + ins + val.slice(e);
+    ta.selectionStart = ta.selectionEnd = s + ins.length;
+    S.text = ta.value; save(); updateEditorStats();
+    showCbStatus("Inserted " + tag);
+  };
+}
+
+function handleTextMutation(prevText, curText){
+  const wasBlank = !prevText.trim();
+  S.text = curText;
+  if(!curText.trim()){
+    userLockedLanguage = false;
+    userLockedPace = false;
+  } else if(wasBlank && !userLockedLanguage && S.adaptCues){
+    const det = detectDominantLanguage(curText);
+    if(det && det !== S.language){
+      syncLanguageAndVoice(det, true);
+    }
+  }
+  save();
+  updateEditorStats();
+}
+
+$("txt").addEventListener("input", () => {
+  const now = Date.now(), prev = S.text, cur = $("txt").value;
+  if(now - lastTypingSnapshot > 1200 || Math.abs(cur.length - prev.length) > 3){
+    pushUndo(prev, $("txt").selectionStart, $("txt").selectionEnd);
+    lastTypingSnapshot = now;
+  }
+  handleTextMutation(prev, cur);
+});
+$("txt").addEventListener("select", updateEditorStats);
+$("txt").addEventListener("keyup", updateEditorStats);
+$("txt").addEventListener("mouseup", updateEditorStats);
+
+for(const c of document.querySelectorAll("[data-s]")){
+  c.onclick = () => {
+    pushUndo($("txt").value, $("txt").selectionStart, $("txt").selectionEnd);
+    const id = c.dataset.s;
+    userLockedLanguage = true;
+    $("txt").value = SAMPLES[id]; S.text = SAMPLES[id];
+    uploadedFileInfo = null; renderUploadedFileCard();
+    const targetStyle = id === "narration_cues" ? "story" : id;
+    S.style = targetStyle; $("style").value = targetStyle;
+    const targetLang = targetStyle === "ml" ? "ml" : targetStyle === "en" ? "en" : "ar";
+    syncLanguageAndVoice(targetLang, true);
+    updateEditorStats(); save();
+  };
+}
+$("clr").onclick = () => {
+  if($("txt").value) pushUndo($("txt").value, $("txt").selectionStart, $("txt").selectionEnd);
+  userLockedLanguage = false;
+  userLockedPace = false;
+  lastEnvSnapshot = null;
+  uploadedFileInfo = null; renderUploadedFileCard();
+  if($("envSummaryCard")) $("envSummaryCard").style.display = "none";
+  $("txt").value = ""; S.text = ""; S.extraDir = ""; updateEditorStats(); save(); $("vocabOut").innerHTML = "";
+};
+$("uploadScriptBtn").onclick = () => { $("scriptFileInput").click(); };
+$("scriptFileInput").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0];
+  if(f) handleScriptFileUpload(f);
+});
+$("dismissFileBtn").onclick = () => { pendingDocSource = null; uploadedFileInfo = null; renderUploadedFileCard(); };
+for(const b of $("docModeBar").querySelectorAll("[data-docmode]")){
+  b.onclick = () => { docOutputMode = b.dataset.docmode; renderUploadedFileCard(); };
+}
+$("docAutoAudioBtn").onclick = () => { docAutoAudio = !docAutoAudio; renderUploadedFileCard(); };
+$("aiAnalyzeDocBtn").onclick = () => analyzeDocWithAiWeb();
+$("genFromFileBtn").onclick = generate;
+$("fileAiTonesBtn").onclick = adaptTonesAi;
+$("adaptTonesAiBtn").onclick = adaptTonesAi;
+$("envSummaryUndoBtn").onclick = undoEnvUpgradeWeb;
+$("envSummaryHideBtn").onclick = () => { if($("envSummaryCard")) $("envSummaryCard").style.display = "none"; };
+$("show").onclick = () => {
+  const k = $("key"); k.type = k.type === "password" ? "text" : "password";
+  $("show").textContent = k.type === "password" ? "Show" : "Hide";
+};
+$("chk").onclick = () => { S.key = $("key").value.trim(); save(); loadModels(); };
+$("tash").onclick = tashkeel;
+$("vocab").onclick = vocab;
+$("gen").onclick = generate;
+$("cancelGen").onclick = () => { activeAbort?.abort(); };
+$("previewMusicBtn").onclick = toggleMusicPreview;
+$("dplay").onclick = dplay;
+$("dstop").onclick = () => { clearTimeout(dvTimer); window.speechSynthesis && speechSynthesis.cancel(); };
+loadDV();
+if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = loadDV;
+})();
+</script>
+</body>
+</html>
